@@ -12,7 +12,7 @@
   <!-- 👉 BƯỚC DUY NHẤT KHI NHÚNG GOOGLE SITES: DÁN LINK APPS SCRIPT VÀO ĐÂY   -->
   <!-- ======================================================================= -->
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxp7kEviH5BNW0Fnk31Tu11le70Ku5cUHvhY3nS5WO9R92fYHmcVtsS_NqdfjNcz5vPeQ/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHzgxPu2qksgp4xgDrRA4gS-Mw6ta8AlssrxfpiGC26XC0DVaowoTyBru8pnkhCO2M1w/exec";
   </script>
   <!-- ======================================================================= -->
 
@@ -368,7 +368,7 @@
 
 
   <!-- ======================================================================= -->
-  <!-- v15.2: TAIWANDIARY PRO UI/UX, DARK MODE, FSRS, DICTIONARY, HANZI PAD    -->
+  <!-- v15.3: TAIWANDIARY PRO UI/UX, DARK MODE, FSRS, DICTIONARY, HANZI PAD    -->
   <!-- ======================================================================= -->
   <style id="v13ProStyles">
     :root {
@@ -1180,11 +1180,11 @@
       <a id="v10ChatTgBotLink" href="#" target="_blank" rel="noopener">✈️ Mở Bot Telegram Nhận Tài Liệu Riêng</a>
 
       <!-- =============================================================== -->
-      <!-- v15.2 TAB 1: FLASHCARD FSRS & SỔ TAY TỪ VỰNG CÁ NHÂN           -->
+      <!-- v15.3 TAB 1: FLASHCARD FSRS & SỔ TAY TỪ VỰNG CÁ NHÂN           -->
       <!-- =============================================================== -->
       
       <!-- =============================================================== -->
-      <!-- v15.2 TAB: HỌC NGƯỢC (NGƯỜI TRUNG HỌC TIẾNG VIỆT) TỪ BÀI GỐC    -->
+      <!-- v15.3 TAB: HỌC NGƯỢC (NGƯỜI TRUNG HỌC TIẾNG VIỆT) TỪ BÀI GỐC    -->
       <!-- =============================================================== -->
       <div id="tab-reverse" class="hidden">
         <div class="v13-studio-header" style="background:linear-gradient(135deg,#065f46 0%,#059669 60%,#0d9488 100%);">
@@ -1269,7 +1269,7 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.2 TAB 2: TỪ ĐIỂN PHỒN/GIẢN & BẢNG TẬP VIẾT CHỮ HÁN         -->
+      <!-- v15.3 TAB 2: TỪ ĐIỂN PHỒN/GIẢN & BẢNG TẬP VIẾT CHỮ HÁN         -->
       <!-- =============================================================== -->
       <div id="tab-dict" class="hidden">
         <div class="v13-studio-header">
@@ -1337,7 +1337,7 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.2 TAB 3: PINYIN · CHÚ ÂM · NGỮ PHÁP · BỘ THỦ · SHADOWING   -->
+      <!-- v15.3 TAB 3: PINYIN · CHÚ ÂM · NGỮ PHÁP · BỘ THỦ · SHADOWING   -->
       <!-- =============================================================== -->
       <div id="tab-ref" class="hidden">
         <div class="v13-studio-header">
@@ -1390,7 +1390,7 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.2 TAB 4: PHÒNG THI THỬ TOCFL / HSK & QUY ĐỔI ĐIỂM          -->
+      <!-- v15.3 TAB 4: PHÒNG THI THỬ TOCFL / HSK & QUY ĐỔI ĐIỂM          -->
       <!-- =============================================================== -->
       <div id="tab-tocfl" class="hidden">
         <div class="v13-studio-header">
@@ -1643,7 +1643,7 @@
       });
     }
 
-    const APP_VERSION = "v15.2";
+    const APP_VERSION = "v15.3";
     function v103GetMaxUnlockedDay() {
       if (!currentStudent) return 1;
       const completed = Math.max(0, Number(currentStudent.completedCount || 0));
@@ -2901,7 +2901,7 @@
   
     // =========================================================================
     // =========================================================================
-    // v15.2: TẢI SẴN NỘI DUNG BÀI HỌC 6 NĂM (CacheStorage + RAM O(1) — 0ms MƯỢT MÀ)
+    // v15.3: TẢI SẴN NỘI DUNG BÀI HỌC 6 NĂM (CacheStorage + RAM O(1) — 0ms MƯỢT MÀ)
     // =========================================================================
     let ghVideosData = null;
     const ghYearCache = {};
@@ -3751,7 +3751,7 @@
   </script>
 
   <!-- ======================================================================= -->
-  <!-- v15.2 MODALS: TRA TỪ ĐIỂN NHANH & CÀI ĐẶT HỌC TẬP                      -->
+  <!-- v15.3 MODALS: TRA TỪ ĐIỂN NHANH & CÀI ĐẶT HỌC TẬP                      -->
   <!-- ======================================================================= -->
   <div id="v13QuickDictModal" class="v13-modal-backdrop hidden" onclick="if(event.target===this)v13CloseModals()">
     <div class="v13-modal-box">
@@ -3767,7 +3767,7 @@
   <div id="v13SettingsModal" class="v13-modal-backdrop hidden" onclick="if(event.target===this)v13CloseModals()">
     <div class="v13-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="margin:0;">⚙️ Cài Đặt Giao Diện &amp; Học Tập (v15.2)</h3>
+        <h3 style="margin:0;">⚙️ Cài Đặt Giao Diện &amp; Học Tập (v15.3)</h3>
         <button type="button" class="v13-qbtn" onclick="v13CloseModals()">✕ Đóng</button>
       </div>
       <div style="display:grid;gap:14px;text-align:left;">
@@ -3813,7 +3813,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- v15.2 TAIWANDIARY PRO ENGINE                                            -->
+  <!-- v15.3 TAIWANDIARY PRO ENGINE                                            -->
   <!-- ======================================================================= -->
   <script>
   (function () {
@@ -5002,7 +5002,7 @@
 
 
   <!-- ======================================================================= -->
-  <!-- v15.2 ENGINE: LIVE 簡↔繁 CONVERTER · VI/EN/ZH I18N · REVERSE LEARNING   -->
+  <!-- v15.3 ENGINE: LIVE 簡↔繁 CONVERTER · VI/EN/ZH I18N · REVERSE LEARNING   -->
   <!-- ======================================================================= -->
   <script>
   (function () {
