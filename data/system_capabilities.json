@@ -1,0 +1,44 @@
+{
+  "updated_at": "2026-12-15T07:00:24.813Z",
+  "version": "v15.9",
+  "capabilities": {
+    "version": "v15.9",
+    "checkedAt": "15/12/2026 14:00",
+    "hasBackend": true,
+    "availableYears": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "missingYears": [],
+    "lessonJsonCount": 6,
+    "hasLessonDataOnDrive": true,
+    "scheduledRowsCount": 0,
+    "publishedVideoCount": 472,
+    "hasVideos": true,
+    "hasGeminiAI": false,
+    "hasBotTelegram": false,
+    "hasTelegramToken": false,
+    "socialFlags": {
+      "youtube": true,
+      "telegramGroup": false,
+      "telegramBot": false,
+      "zalo": false,
+      "facebookGroup": false,
+      "facebookFanpage": false,
+      "tiktok": false,
+      "instagram": false
+    },
+    "activeSocialCount": 1,
+    "studentCount": 2,
+    "hasWebAppUrl": true,
+    "guideVideos": {},
+    "guideVideoCount": 0,
+    "hasGuideVideos": false
+  },
+  "exam_pdf_count": 0,
+  "exam_pdf_folder_url": ""
+}
