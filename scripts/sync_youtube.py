@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-Tự động quét kênh YouTube và cập nhật data/videos.json trên GitHub Pages.
-- Chế độ 1 (Đầy đủ 100% video trên kênh): Đặt Secret YOUTUBE_API_KEY + YOUTUBE_CHANNEL_ID.
-- Chế độ 2 (Không cần API Key — dùng RSS công khai): Chỉ cần điền channelId trong data/channel_config.json hoặc Secret YOUTUBE_CHANNEL_ID.
+Tự động quét kênh YouTube và cập nhật data/videos.json trên GitHub Pages (v15.9).
+- Nhận diện video bài học hằng ngày (Day/Ngày/Bài 1..2190) -> "videos"
+- Tự động nhận diện 6 video hướng dẫn & mẹo học ([HD-01]..[HD-06] hoặc [GUIDE-01]..[GUIDE-06]) -> "guides"
+- Chế độ 1 (Đầy đủ 100% video): Đặt Secret YOUTUBE_API_KEY + YOUTUBE_CHANNEL_ID.
+- Chế độ 2 (RSS công khai miễn phí): Chỉ cần điền channelId trong data/channel_config.json.
 """
 import os
 import re
@@ -18,6 +20,15 @@ CFG_PATH = ROOT / "data" / "channel_config.json"
 OUT_PATH = ROOT / "data" / "videos.json"
 
 DAY_REGEX = re.compile(r"(?:ngày|ngay|day|bài|bai)\s*0*(\d{1,4})", re.IGNORECASE)
+GUIDE_REGEX = re.compile(r"(?:\[?\s*(?:hd|guide)\s*[-_ ]?\s*0*([1-6])\s*\]?)", re.IGNORECASE)
+GUIDE_KEYS = {
+    "1": ("welcome", "HD01"),
+    "2": ("learn", "HD02"),
+    "3": ("write_speak", "HD03"),
+    "4": ("reverse_fsrs", "HD04"),
+    "5": ("pro_tools", "HD05"),
+    "6": ("tips", "HD06"),
+}
 
 def load_json(path: Path, default: dict) -> dict:
     if path.exists():
@@ -28,19 +39,39 @@ def load_json(path: Path, default: dict) -> dict:
     return dict(default)
 
 def fetch_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers={"User-Agent": "GitHubActions-YouTubeSync/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "GitHubActions-YouTubeSync/15.7"})
     with urllib.request.urlopen(req, timeout=25) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
-def sync_via_api(api_key: str, channel_id: str, existing: dict) -> tuple[dict, str, str]:
+def classify_video(title: str, vid: str, videos: dict, guides: dict):
+    if not vid:
+        return
+    gm = GUIDE_REGEX.search(title or "")
+    if gm:
+        gnum = gm.group(1)
+        if gnum in GUIDE_KEYS:
+            gkey, gcode = GUIDE_KEYS[gnum]
+            guides[gkey] = {
+                "code": gcode,
+                "id": vid,
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "title": title.strip()
+            }
+            return
+    dm = DAY_REGEX.search(title or "")
+    if dm:
+        day_num = int(dm.group(1))
+        if 1 <= day_num <= 2190:
+            videos[str(day_num)] = vid
+
+def sync_via_api(api_key: str, channel_id: str, existing: dict):
     videos = dict(existing.get("videos", {}))
+    guides = dict(existing.get("guides", {}))
     ch_name = existing.get("channelName", "")
     ch_url = existing.get("channelUrl", f"https://www.youtube.com/channel/{channel_id}?sub_confirmation=1")
 
-    # 1. Lấy thông tin kênh + uploads playlist
-    ch_api = (
-        "https://www.googleapis.com/youtube/v3/channels?"
-        + urllib.parse.urlencode({"part": "snippet,contentDetails", "id": channel_id, "key": api_key})
+    ch_api = "https://www.googleapis.com/youtube/v3/channels?" + urllib.parse.urlencode(
+        {"part": "snippet,contentDetails", "id": channel_id, "key": api_key}
     )
     ch_data = fetch_json(ch_api)
     items = ch_data.get("items", [])
@@ -58,43 +89,31 @@ def sync_via_api(api_key: str, channel_id: str, existing: dict) -> tuple[dict, s
 
     uploads_id = ch.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
     if not uploads_id:
-        return videos, ch_name, ch_url
+        return videos, guides, ch_name, ch_url
 
-    # 2. Quét toàn bộ video công khai trong playlist uploads
     page_token = ""
-    for _ in range(50):  # tối đa 2.500 video
-        params = {"part": "snippet,status", "playlistId": uploads_id, "maxResults": 50, "key": api_key}
+    for _ in range(50):
+        params = {"part": "snippet", "playlistId": uploads_id, "maxResults": 50, "key": api_key}
         if page_token:
             params["pageToken"] = page_token
-        pl_url = "https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(params)
-        pl = fetch_json(pl_url)
+        pl = fetch_json("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(params))
         for it in pl.get("items", []):
-            privacy = (it.get("status") or {}).get("privacyStatus", "")
-            if privacy and privacy != "public":
-                continue
-            sn = it.get("snippet") or {}
+            sn = it.get("snippet", {})
             title = sn.get("title", "")
-            vid = (sn.get("resourceId") or {}).get("videoId", "")
-            m = DAY_REGEX.search(title)
-            if m and vid:
-                day_key = str(int(m.group(1)))
-                videos[day_key] = {
-                    "id": vid,
-                    "url": f"https://www.youtube.com/watch?v={vid}",
-                    "title": title
-                }
+            vid = sn.get("resourceId", {}).get("videoId", "")
+            classify_video(title, vid, videos, guides)
         page_token = pl.get("nextPageToken", "")
         if not page_token:
             break
-    return videos, ch_name, ch_url
+    return videos, guides, ch_name, ch_url
 
-def sync_via_rss(channel_id: str, existing: dict) -> tuple[dict, str, str]:
+def sync_via_rss(channel_id: str, existing: dict):
     videos = dict(existing.get("videos", {}))
+    guides = dict(existing.get("guides", {}))
     ch_name = existing.get("channelName", "")
-    ch_url = f"https://www.youtube.com/channel/{channel_id}?sub_confirmation=1"
-
+    ch_url = existing.get("channelUrl", f"https://www.youtube.com/channel/{channel_id}?sub_confirmation=1")
     rss_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={urllib.parse.quote(channel_id)}"
-    req = urllib.request.Request(rss_url, headers={"User-Agent": "GitHubActions-YouTubeRSS/1.0"})
+    req = urllib.request.Request(rss_url, headers={"User-Agent": "GitHubActions-YouTubeSync/15.7"})
     with urllib.request.urlopen(req, timeout=25) as resp:
         xml_bytes = resp.read()
     root = ET.fromstring(xml_bytes)
@@ -103,53 +122,45 @@ def sync_via_rss(channel_id: str, existing: dict) -> tuple[dict, str, str]:
     if title_el is not None and title_el.text:
         ch_name = title_el.text.strip()
     for entry in root.findall("atom:entry", ns):
-        vid_el = entry.find("yt:videoId", ns)
         t_el = entry.find("atom:title", ns)
-        if vid_el is None or t_el is None:
-            continue
-        vid = (vid_el.text or "").strip()
-        title = (t_el.text or "").strip()
-        m = DAY_REGEX.search(title)
-        if m and vid:
-            day_key = str(int(m.group(1)))
-            videos[day_key] = {
-                "id": vid,
-                "url": f"https://www.youtube.com/watch?v={vid}",
-                "title": title
-            }
-    return videos, ch_name, ch_url
+        v_el = entry.find("yt:videoId", ns)
+        if t_el is not None and v_el is not None:
+            classify_video(t_el.text or "", (v_el.text or "").strip(), videos, guides)
+    return videos, guides, ch_name, ch_url
 
 def main():
     cfg = load_json(CFG_PATH, {})
-    existing = load_json(OUT_PATH, {"videos": {}})
+    existing = load_json(OUT_PATH, {"videos": {}, "guides": {}})
+    channel_id = (os.environ.get("YOUTUBE_CHANNEL_ID") or cfg.get("channelId") or "").strip()
+    api_key = (os.environ.get("YOUTUBE_API_KEY") or "").strip()
 
-    api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
-    channel_id = os.environ.get("YOUTUBE_CHANNEL_ID", "").strip() or str(cfg.get("channelId", "")).strip()
-
-    if not channel_id or "DAN_YOUTUBE" in channel_id:
-        print("Chưa cấu hình YOUTUBE_CHANNEL_ID (trong GitHub Secrets hoặc data/channel_config.json). Bỏ qua lượt quét này.")
+    if not channel_id or "DAN_YOUTUBE_CHANNEL_ID" in channel_id:
+        print("Chưa cấu hình YOUTUBE_CHANNEL_ID trong data/channel_config.json -> bỏ qua đồng bộ.")
         return
 
     if api_key:
-        print(f"Đang quét toàn bộ kênh {channel_id} qua YouTube Data API v3...")
-        videos, ch_name, ch_url = sync_via_api(api_key, channel_id, existing)
+        videos, guides, ch_name, ch_url = sync_via_api(api_key, channel_id, existing)
+        mode = "YouTube Data API v3"
     else:
-        print(f"Chưa có YOUTUBE_API_KEY -> quét video mới công khai qua YouTube RSS cho kênh {channel_id}...")
-        videos, ch_name, ch_url = sync_via_rss(channel_id, existing)
+        videos, guides, ch_name, ch_url = sync_via_rss(channel_id, existing)
+        mode = "YouTube RSS"
 
     vn_tz = timezone(timedelta(hours=7))
-    now_str = datetime.now(vn_tz).strftime("%Y-%m-%d %H:%M:%S GMT+7")
-    sorted_videos = {k: videos[k] for k in sorted(videos.keys(), key=lambda x: int(x))}
-
-    result = {
-        "updatedAt": now_str,
+    out = {
+        "version": "v15.9",
+        "updatedAt": datetime.now(vn_tz).strftime("%Y-%m-%d %H:%M:%S GMT+7"),
+        "syncMode": mode,
+        "channelId": channel_id,
         "channelName": ch_name or cfg.get("channelName", ""),
-        "channelUrl": ch_url or cfg.get("channelUrl", "https://www.youtube.com/"),
-        "totalPublicVideos": len(sorted_videos),
-        "videos": sorted_videos
+        "channelUrl": ch_url or cfg.get("channelUrl", ""),
+        "totalVideos": len(videos),
+        "totalGuides": len(guides),
+        "guides": guides,
+        "videos": videos
     }
-    OUT_PATH.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Đã đồng bộ xong {len(sorted_videos)} video công khai lúc {now_str}.")
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"OK [{mode}]: {len(videos)} bài học + {len(guides)} video hướng dẫn (HD01..HD06).")
 
 if __name__ == "__main__":
     main()

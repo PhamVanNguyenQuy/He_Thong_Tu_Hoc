@@ -12,7 +12,7 @@
   <!-- 👉 BƯỚC DUY NHẤT KHI NHÚNG GOOGLE SITES: DÁN LINK APPS SCRIPT VÀO ĐÂY   -->
   <!-- ======================================================================= -->
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHzgxPu2qksgp4xgDrRA4gS-Mw6ta8AlssrxfpiGC26XC0DVaowoTyBru8pnkhCO2M1w/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzt5LLysgaOg_3YO9FU0GBVEcIhC_5tqgW9ts3gW2E923wROcPDVmAtxySpG5BGZPK7tA/exec";
   </script>
   <!-- ======================================================================= -->
 
@@ -368,7 +368,7 @@
 
 
   <!-- ======================================================================= -->
-  <!-- v15.3: TAIWANDIARY PRO UI/UX, DARK MODE, FSRS, DICTIONARY, HANZI PAD    -->
+  <!-- v15.9: TAIWANDIARY PRO UI/UX, DARK MODE, FSRS, DICTIONARY, HANZI PAD    -->
   <!-- ======================================================================= -->
   <style id="v13ProStyles">
     :root {
@@ -667,11 +667,300 @@
     [data-theme="dark"] .v14-rev-card { border-color: rgba(52, 211, 153, 0.35) !important; }
   </style>
 
+
+<style id="v156Unified3DButtonsCss">
+/* =========================================================================
+   v15.9: HỆ THỐNG NÚT BẤM NỔI KHỐI 3D ĐỒNG BỘ TOÀN HỆ THỐNG (WEBAPP ↔ GMAIL)
+   ========================================================================= */
+:root {
+  --v156-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 1. Nút chính (Primary Red 3D — đồng bộ nút Gmail 3D chính) */
+.btn,
+.v10-copy-ref,
+.mic-btn {
+  position: relative !important;
+  border-radius: 14px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-left: 1px solid #B91C1C !important;
+  border-right: 1px solid #B91C1C !important;
+  border-bottom: 5px solid #991B1B !important;
+  background-color: #DC2626 !important;
+  background-image: linear-gradient(180deg, #EF4444 0%, #DC2626 100%) !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 5px 14px rgba(185, 28, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  transition: transform 0.14s var(--v156-ease), box-shadow 0.14s var(--v156-ease), border-bottom-width 0.1s ease, filter 0.14s ease !important;
+}
+.btn:hover,
+.v10-copy-ref:hover,
+.mic-btn:hover {
+  transform: translateY(-1.5px) !important;
+  filter: brightness(1.04) !important;
+  box-shadow: 0 8px 18px rgba(185, 28, 28, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+.btn:active,
+.v10-copy-ref:active,
+.mic-btn:active {
+  transform: translateY(3px) !important;
+  border-bottom-width: 2px !important;
+  box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25) !important;
+}
+
+/* Nút xanh đại dương 3D (Ocean 3D — đồng bộ nút Hồ Sơ / Ôn Lại Gmail) */
+.btn.btn-ocean,
+.sub-pill {
+  background-color: #0284C7 !important;
+  background-image: linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-left: 1px solid #0369A1 !important;
+  border-right: 1px solid #0369A1 !important;
+  border-bottom: 5px solid #075985 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 5px 14px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+.btn.btn-ocean:hover,
+.sub-pill:hover {
+  transform: translateY(-1.5px) !important;
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+.btn.btn-ocean:active,
+.sub-pill:active {
+  transform: translateY(3px) !important;
+  border-bottom-width: 2px !important;
+}
+.btn.btn-sm {
+  border-bottom-width: 4px !important;
+  border-radius: 12px !important;
+}
+
+/* 2. Thanh Tab chính & Tab con nổi khối 3D */
+.tab-btn,
+.s-tab,
+.v13-subtab {
+  border-radius: 13px !important;
+  border-top: 1px solid #FFFFFF !important;
+  border-left: 1px solid #CBD5E1 !important;
+  border-right: 1px solid #CBD5E1 !important;
+  border-bottom: 4px solid #94A3B8 !important;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%) !important;
+  color: #0F172A !important;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transition: transform 0.14s var(--v156-ease), box-shadow 0.14s var(--v156-ease), border-bottom-width 0.1s ease !important;
+}
+.tab-btn:hover,
+.s-tab:hover,
+.v13-subtab:hover {
+  transform: translateY(-1.5px) !important;
+  border-bottom-color: #64748B !important;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.13) !important;
+}
+.tab-btn:active,
+.s-tab:active,
+.v13-subtab:active {
+  transform: translateY(2px) !important;
+  border-bottom-width: 2px !important;
+}
+.tab-btn.active,
+.s-tab.active,
+.v13-subtab.active {
+  background-color: #DC2626 !important;
+  background-image: linear-gradient(180deg, #EF4444 0%, #DC2626 100%) !important;
+  color: #FFFFFF !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-left: 1px solid #B91C1C !important;
+  border-right: 1px solid #B91C1C !important;
+  border-bottom: 4px solid #991B1B !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.22) !important;
+  box-shadow: 0 5px 14px rgba(220, 38, 38, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* 3. Nút thao tác nhanh, điều hướng, phát âm, chọn chữ, bộ lọc (3D Tactile Soft Pills) */
+.nav-pill-btn,
+.mini-act,
+.v13-qbtn,
+.v13-tool-btn,
+.act-btn,
+.f-chip,
+.spk-lvl-btn,
+.tone-key,
+.ime-toggle,
+.ime-cand,
+.char-pill,
+.v10-react-btn {
+  border-radius: 12px !important;
+  border-top: 1px solid #FFFFFF !important;
+  border-left: 1px solid #BAE6FD !important;
+  border-right: 1px solid #BAE6FD !important;
+  border-bottom: 3.5px solid #7DD3FC !important;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%) !important;
+  box-shadow: 0 3px 7px rgba(2, 132, 199, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transition: transform 0.12s var(--v156-ease), box-shadow 0.12s var(--v156-ease), border-bottom-width 0.08s ease !important;
+}
+.nav-pill-btn:hover,
+.mini-act:hover,
+.v13-qbtn:hover,
+.v13-tool-btn:hover,
+.act-btn:hover,
+.f-chip:hover,
+.spk-lvl-btn:hover,
+.tone-key:hover,
+.ime-toggle:hover,
+.ime-cand:hover,
+.char-pill:hover,
+.v10-react-btn:hover {
+  transform: translateY(-1.5px) !important;
+  border-bottom-color: #0284C7 !important;
+  box-shadow: 0 5px 12px rgba(2, 132, 199, 0.18) !important;
+}
+.nav-pill-btn:active,
+.mini-act:active,
+.v13-qbtn:active,
+.v13-tool-btn:active,
+.act-btn:active,
+.f-chip:active,
+.spk-lvl-btn:active,
+.tone-key:active,
+.ime-toggle:active,
+.ime-cand:active,
+.char-pill:active,
+.v10-react-btn:active {
+  transform: translateY(2px) !important;
+  border-bottom-width: 1.5px !important;
+}
+.char-pill.active,
+.f-chip.active,
+.spk-lvl-btn.active {
+  background-image: linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%) !important;
+  color: #FFFFFF !important;
+  border-color: #0369A1 !important;
+  border-bottom: 3.5px solid #075985 !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2) !important;
+}
+.char-pill.done {
+  background-image: linear-gradient(180deg, #34D399 0%, #059669 100%) !important;
+  color: #FFFFFF !important;
+  border-color: #047857 !important;
+  border-bottom: 3.5px solid #065F46 !important;
+}
+
+/* Nút chuyển Giản/Phồn 3D trong thanh điều khiển trên cùng */
+.v14-seg-btn {
+  border-radius: 9px !important;
+  transition: transform 0.12s var(--v156-ease), box-shadow 0.12s ease !important;
+}
+.v14-seg-btn.active {
+  background-image: linear-gradient(180deg, #EF4444 0%, #DC2626 100%) !important;
+  color: #FFFFFF !important;
+  border-bottom: 3px solid #991B1B !important;
+  box-shadow: 0 3px 8px rgba(220, 38, 38, 0.28) !important;
+}
+
+/* 4. Nút Cộng Đồng & Hệ Sinh Thái 3D (đồng bộ 1:1 màu & khối 3D với Gmail) */
+.v96-comm-btn {
+  border-radius: 13px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.45) !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  transition: transform 0.14s var(--v156-ease), box-shadow 0.14s var(--v156-ease), border-bottom-width 0.1s ease !important;
+}
+.v96-comm-btn:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 18px rgba(15, 23, 42, 0.26) !important; }
+.v96-comm-btn:active { transform: translateY(2.5px) !important; border-bottom-width: 2px !important; }
+.v96-btn-bot  { background-image: linear-gradient(180deg, #8B5CF6 0%, #7C3AED 100%) !important; border-bottom: 4.5px solid #5B21B6 !important; }
+.v96-btn-zalo { background-image: linear-gradient(180deg, #2563EB 0%, #0068FF 100%) !important; border-bottom: 4.5px solid #0047B3 !important; }
+.v96-btn-fb   { background-image: linear-gradient(180deg, #3B82F6 0%, #1877F2 100%) !important; border-bottom: 4.5px solid #0E4FA8 !important; }
+.v96-btn-tg   { background-image: linear-gradient(180deg, #38BDF8 0%, #229ED9 100%) !important; border-bottom: 4.5px solid #0E6B99 !important; }
+
+.v10-brand-item {
+  border-radius: 16px !important;
+  border-top: 1px solid #FFFFFF !important;
+  border-left: 1px solid #BAE6FD !important;
+  border-right: 1px solid #BAE6FD !important;
+  border-bottom: 4.5px solid #7DD3FC !important;
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%) !important;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  transition: transform 0.15s var(--v156-ease), box-shadow 0.15s var(--v156-ease), border-bottom-color 0.15s ease !important;
+}
+.v10-brand-item:hover {
+  transform: translateY(-3px) !important;
+  border-bottom-color: #0284C7 !important;
+  box-shadow: 0 9px 20px rgba(2, 132, 199, 0.22) !important;
+}
+.v10-brand-item:active {
+  transform: translateY(2px) !important;
+  border-bottom-width: 2px !important;
+}
+
+/* 5. Nút đánh giá Flashcard FSRS & Đáp án Trắc nghiệm 3D */
+.v13-rate-btn {
+  border-radius: 13px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transition: transform 0.13s var(--v156-ease), border-bottom-width 0.1s ease !important;
+}
+.v13-rate-btn:hover { transform: translateY(-1.5px) !important; }
+.v13-rate-btn:active { transform: translateY(2.5px) !important; border-bottom-width: 2px !important; }
+.v13-rate-again { background-image: linear-gradient(180deg, #EF4444 0%, #DC2626 100%) !important; border-bottom: 4px solid #991B1B !important; color: #FFFFFF !important; }
+.v13-rate-hard  { background-image: linear-gradient(180deg, #F59E0B 0%, #D97706 100%) !important; border-bottom: 4px solid #92400E !important; color: #FFFFFF !important; }
+.v13-rate-good  { background-image: linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%) !important; border-bottom: 4px solid #075985 !important; color: #FFFFFF !important; }
+.v13-rate-easy  { background-image: linear-gradient(180deg, #10B981 0%, #059669 100%) !important; border-bottom: 4px solid #065F46 !important; color: #FFFFFF !important; }
+
+.v13-tocfl-opt {
+  border-radius: 13px !important;
+  border-top: 1px solid #FFFFFF !important;
+  border-left: 1px solid #CBD5E1 !important;
+  border-right: 1px solid #CBD5E1 !important;
+  border-bottom: 4px solid #94A3B8 !important;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08) !important;
+  transition: transform 0.12s var(--v156-ease), border-bottom-color 0.12s ease !important;
+}
+.v13-tocfl-opt:hover { transform: translateY(-1.5px) !important; border-bottom-color: #0284C7 !important; }
+.v13-tocfl-opt:active { transform: translateY(2px) !important; border-bottom-width: 2px !important; }
+
+/* 6. Nút Chatbot nổi 3D */
+.v10-chat-fab {
+  border-bottom: 4px solid #075985 !important;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.38), inset 0 2px 4px rgba(255, 255, 255, 0.45) !important;
+  transition: transform 0.16s var(--v156-ease), box-shadow 0.16s ease !important;
+}
+.v10-chat-fab:hover { transform: translateY(-3px) scale(1.04) !important; }
+.v10-chat-fab:active { transform: translateY(1px) scale(0.98) !important; }
+
+/* 7. Tương thích hoàn hảo với Chế độ Tối (Dark Mode) */
+body.v13-dark .tab-btn,
+body.v13-dark .s-tab,
+body.v13-dark .v13-subtab,
+body.v13-dark .nav-pill-btn,
+body.v13-dark .mini-act,
+body.v13-dark .v13-qbtn,
+body.v13-dark .v13-tool-btn,
+body.v13-dark .act-btn,
+body.v13-dark .f-chip,
+body.v13-dark .char-pill,
+body.v13-dark .v10-brand-item,
+body.v13-dark .v13-tocfl-opt {
+  background-image: linear-gradient(180deg, #1E293B 0%, #0F172A 100%) !important;
+  color: #F1F5F9 !important;
+  border-top-color: rgba(255, 255, 255, 0.14) !important;
+  border-left-color: #334155 !important;
+  border-right-color: #334155 !important;
+  border-bottom-color: #020617 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+body.v13-dark .tab-btn.active,
+body.v13-dark .s-tab.active,
+body.v13-dark .v13-subtab.active {
+  background-image: linear-gradient(180deg, #EF4444 0%, #DC2626 100%) !important;
+  color: #FFFFFF !important;
+  border-bottom-color: #7F1D1D !important;
+}
+</style>
 </head>
 <body>
   <div class="topbar">
     <h1 class="brand-title">🇨🇳 Tự Học Tiếng Trung <span>Mỗi Ngày</span></h1>
-    <a class="sub-pill" id="topChannelLink" href="#" target="_blank" onclick="triggerBellFromTop()">
+    <a class="sub-pill" id="topChannelLink" href="https://www.youtube.com/channel/UChlNb-OnZ2dfwuRIOlJi4Nw" target="_blank" onclick="triggerBellFromTop()">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AABEFUlEQVR42t29ebSl11ne+dvDN5zpnjvfmqUqlUqz5NnGxrZkwMY04OAg0yEJgQ4kge6GpNNJYKWzJHVWCCRZIekOdOZAwqgiQCAMxoNkYnmWZcuyZJVKqrnurbrzmb5hT/3H/s6tEjZgY2GcXK2zdOvc6Zz97v0Oz/u8zxb8d/ARQBAC8KA4efJpsbR0u7j3C3zfyfWnA8D99z/sEQIB4av9vYmvxtcUHnhAPHov8l6Aex/0Qkj/pa+lIAQvePRB9eijcC94HnoofLUZ5avCACEgOHm/fHTpdnHfW/6+Jfjf/y3qyR8+MpPe+vrDraXDaV24m9I8b4EEpaAuqauJU9ad2l4/Z8drz54/+Q9PD/5fqD7PKA//koKTcP9JL8SfvjH+VA3w8MP3q/u5H/Gu73DXbUzxwf/7VSeWb3n1q3sL+1+etmdelrRnDqo0W0Kp+TTN0GkGSkAQ0UF5C9ZSFyWmLLF1vWvK8ZaZjC7bYvjkZGv18fVTT33iH/z4pz73O9cZJTx8vzoJ3P+uk/5P62R8xQ0QQPDw/VJ+xy+7EOJ7/vFb6L31B7/1TfOHbntHZ/nI65Lu/G0zyyuaPAPvwFQ4U+GcgWAD4JEhyBAgBIILBOdwxivvBFJIIVRCqhKkTgmmYHt9jcnuxgvl5upHdlbP/tcnH3n3e//y77B+vTH+NE7FV9IA4pEH3qzue+gDdvrEBx549ZuWj7/su+YOHX/rwuGbDuv5FQgCW5Z4rJM6BCERQiICVnhXi2BLnK1wtiI4B94jpEBIjZIJSqXIkIbgVfCWYCsTrKkhKJ1lLdJEUg02uXLh9Obu5bOPbl0887M//fMf+52fOUf5p2GIr4gBwsP3K/Gukw7gx791ofc1rzvx7cs33PoDS0df9qr5G28jyAxjai+k80IHKbQQQXhhqjHVaJdysEU13MaMBtSTIbac4KoKbx0heLz34AGpkGlG0m6RdWfp9Jfozi3R6s6ihMIWxpdFFbzXZHlHZdIwWD3N6vNPnVq7cPGnX9gwP/1X//XjqwCPPPBmfd9DH3D8CbumP1EDhAcekA/yEA89hL//da9rfd9bww/uP3LDDxy987VHOgdvpfQ6CIXTCVKkUnpfUY53KHc3qHa2sWVFcCCERukWUmVIIQnBg/fQuLAQHMEFvLd4U1GVQ8rRgHK8S11PkGlCb2GRuUNHmV8+jFYp5dCEsrAeqURbO2m2znL2c09vb+9WP3PeHf3x73nop9amcepdzeb578oA11644Hd/9Ov+4nym/85N97zyjs6Rl2HTrhPSi7StJNpRDDYYXr2IGY3BJUiVo3UHqRIg4J3BmRrnLMFZvHN478AHwMU4EQIIgVAapTNU2kbqFLynmgwZba2yu3kRayf0lpY4eNMt9OcPYCeO0ch6mWQ+8YW2G8/x/Kkzq1W+75+/+Qf/3U8IIeqH70fd/3DwQojwVW+A8MAD8sGHHuIh8I/94j+4U288/k/3L818w+LNryPMHLIIp/J+JtAVgytn2Tn/AnZiSVuLZJ0lhErxtsbZEu8sCInUKSppoZMOMs2RSYoQOr784HG2xpsCV00wxYC6HOOqCd4ZhJDotE3S6ZGkKdVwm62Lp9hcO0PaTjhy660sH76FutCMxz6oNHXsXtCT1dNs+96nu3e842/e+oZvfV/cVA+rd73rXe6r1gDh4YeVeNe7nNAZnzr5w39bbp56aP/BQ3l2w2ucTNsi7WqpW57B1WfZeP4Z3CTQ6h0k7S7gnMWUY4KHpDVL1t9P1ltE5zPIpBUDbQgEfHRBQRDw7NUMTUrqvSN4i6tL7GRAObhKubVKNVoHb9GtHq1eHykCO6vnWD3zWZS2HHvZK1nYfyvjoaQ0IYRyx9krn9UTq0lvvvenTrzpu/+OEGL0yCOP6Pvuu89+1RngkUce0Pfd95Adh3Do4n/9+/+6PX7+7dn8MVqH73Eqz1RrrkU5WWXtmY9Q7YzozN5I1l3GliPqYohIO7QWjtCeO0LSngeVILzHB0vwFuEdITjAE7zfS2o9AcLUDgEIhABSxMwIAsHWmPEmk43zjDcuYCa7JFmb1uwiaZqxtXqei899km6/zc2veiNpvp/ByFKPB7689CkyLWQ49IYnb/r67/8eIcQnw8MPK+6//yVxSeKl3PmF2b7v4u/8i59tj549IOaO2c4Nr1StuRmRtDzrz3+c9eefod07QnfxRmxVUA53kK0ZevtO0Fk4gtA53lpwNSHY617cdJf7uKAEQghIAByxnhD4EJ8PzhFsjQjEr0mBEBohJa4umGxdZHTlNG4yQCZt2v1lVJ6y+txnuHr+M9x4510cuvnVTArNcGODwdmP207qNYdfX9z89h/8X4XI/sMDDzwgH3zwwfDlGkF/eRBCEI8++qAS973LVsXa9577rX/+r5LdZ2TZ2e8WD79Md1cWcWaTMx9+D8WgZP7wa9FJzmTnKkFlzNz4Kjorx5EyxZsSX08QwSO4fvHjosYnwot3jvB7n3s8IqJ2IMFjCXgEIhZqwRKEAKHorRynM3+YwdpzTK4+z3jrMjLrsP/4y1g8dJxTj7+X7dWL3Pa6r2PuwD6q4ha9+cJHXbd8b+tMqP99cLu3qHT+h+EhGULgyzGC+HIWn0cfVeK++2xVrP/o6vt/8kfM2uPeiC4rL/smOX/8OOP1z3H2E+8hbR1i/vBdVONd6vGQ9sox+ofuRqYdnCkRzjS73DV+Plzz7c2Ov4ZteuJ+j/FAhIAPIPDxdwRB8B5nxojgCEFGwwWazwUBEYO70JS7q4wufRZblXgvyWYWaPVnOfvE7zHYeI67vvYtdGaPc/rxjzBc/VzodxI3c+vX6SNv+6H/LJP+dzQvXAgh/B9nHdUff+c/qo7ed58NbvijF9/7//xIdemjtiyNnL3pNXLlnpexc+Yxzn70vcys3MncgVsYb63ig2Tu+OuZ2X8HeI+vxwhvQMSFny4qCJrtDEIgmyVHehAhfkkEEDEGiAg9RyPhETiCr+MzL9pirjFSNLD3lqTdI23N4ModCBYzGVMVY/bddBs+KD772PuYXVDsP3obGxcviaIoJIOLph5t3zl782vuBHUSCA8+iHzooQ98ySdB/vH2/6PqvvvusyGEH73w6L/9kcm5D9lgnMr7K+LgK1/N1rPv5uyH38P8oVfQ6e9jd+0Mur3A8p1vozV7GFuOCG6CwEJwCB/hHURACIkUYW/hRLP4UvjrFtPHU6I0Uum9cyIQCCkJIiAkSCkb44TGNQWQHiEsYBEy4G2F7szS3X8CneckuYJqzNa50ywduokTr34rn3jkQ2xefpKb77kVUxYUhmTrqfeYi4/++3cCJ0+ePCnhwegV/qQNEELQQsTF33ji4R/Z+cxv2SRojXPi6Ju+nu0zH+Tcxx5j6aavJcm67K6eprVwA4u3vgWhMly5g5Qe1ZpDd/ZFsAzb+HMHoQmqAYSIRkHGkzDd4zJNkUriix3cZAepBCpJ9gxI8CBUgxFJpJKgmgMVAlJ4EA6CiX8j1CTdWfLZfSRpStLKUCqwe/kcnf48d77h7Tz52OOMi02O3XkL1c4mgSy59OFfNhuf+i/vvP/++x/mwQcB5JdqBPGlL76wIYS/XF5+4t8+/fDftfP9tp5sXuHGr38HhjGnP/QoKyfuJcl7DNbPM3P4HuZvemOsXt0ElbTRnSWEzmPSWO/ixlfBV83LkSACUkAQctoOaxJMUEpTbp9mfPFDKEYEazC2Te/GN5IvHsWVI3yTQYUGLSU4CJ4QxDUYw3tCCPjgQWiE0Ph6QrV1EVuOMMUYU5SY2tJbPkhZTjj1kd/m7tffw+DsKutnLzF/w3F2hxPzmu/9p0m6csc/E0L8jekaveQnIISHVbP4bzLjtX/zmV/7MbuwMKOK7Q0Over1kAqee+wRFm78GpLWDMMr5+gdvIu5o6/H1ROCGaLTLrqzD1Qr5vLeI3UHqfM9fy1kQArR7PjGFUkRey9pTrV7gcnljzJ7y73M3/4G+vs8vewSW5/8BYqrzyO1bA6LaE6AaH5eNm4pIJQAJRBKIGUADAKHStuodp+kM0fWniFrtcjynPHmBu3eAje98q08/ZHPMHfDfnpzXbYvnmO210k+/B/+rsEP/3oI4a82a6RfUgOEECTc70ej0T7glz73Wz/JbMvIcrglFm44TOvACp/74HvprdxNe34/wysX6KycYP7Y1+BtCb5EZj1UZxmhFPgmzQwWV2zgzXgv4ArR+G0RmkAbK1+BJHhLsfoJ5o6/jHTxZdjxOnZUEKpAN7NsPf0IQYCY+n4hEJK44GIa2BtDT+OIjN8TqBASkryPyjrozhy6M4tqtdGpZnDlEv3lA6wcfzWnnniGA7ccQwvL7tUrzOhKP/4fH3LAT9b17msbI6iXxACNTxNCiNDpdP7T1tO/u89e/LhPQOatlPlbTnDmyU8i5QILh29ndOUy2cw+5m5+I94agisQaZeku4wQkuBdfMNughtdwpfrCAxSiiZoQhDhRRiwAKSSmNEVpBoj/SWqF/4t9urjhElNuTMmuADlBma0i1JJY9CYdooAqpWiOzkySxCZRvXaJN00npLmj4RQgU6QrT6y1UW1Z0habZI8JdGC3dWL7L/lbkTnIBfOnefAiSNUu+v42ojyhQ+Ji5/4DZUkM7+4feaJ2QiLPSC/7BgQQlBCCBdC/X9C/Y8/8s/+oj24qHW5u8Xhe+5mx1jOfuYMR1/xDZTDbZz1rNzzNnQ+g6uHqCRF929A6izuZCEIZoQbX8G7EiHVNZczXQnR5PxiuvgJIkkYrz5F+cKv0ZmxlNsDXGVxtaXaLRFCU/mcfW/5fjr7jmGKIaEuEYkA4ZmcOo+5sAmDGqoKr0HdsET7jhuAgCkrhFD4ukTIFiGAnexiyyF2MsCUE8y4QiQtuovLfPK3f4mbj3WotoZcubTNyo03sF5oe98P/5K2IfnZJG39xena/bENEEKQQkpf7lw5kc0sPfXMb/4jqVc/KFNhRXd+hvzwDTz52OPsP/4GklaPYucqC7d8LZ2Vm7HlLkIEkv4hVN5vFl/h6yFufJngLVKJZpVl427ioZwWXSLJCMJRbZ+n3jyFG51Hs03WkXgU3hiwFa6sqCeeYmTxeo508TgzR+6itbifenOd7Xd/gqxqkXiJ2N0mjAb4wYByd5di/xxz3/l15AcXMEVFMGOC9YhkBmcMttzFFUPsZIQpS+pxQd6fo5xMOP2R3+IVrzjMC0+8gG7NkbRS1C3fZO/59h/W1WTjHXln6df/KCPIP/KEhEDS7f+rcuv5ZHz6UfozbaFkQffQMmc++xR5vkR7ZpHx1hqthRvoLB/D1uMIJwiBFCrSHoQkmBF2dBnvTQyONP3GppKP5vCx5soyqt0X2Hn2V6jX3k+WrtHbr+kcnEV2M3TbkHRrVNeSzmm6B1osnZhj4UCJ3HqU0fP/leLi42z86n9jRu0jG+4SnnsSf+F57OYathqQ5ILWC5e48GM/x+TiFrrVihWDdHgzQCqJ0ikqydBJik4VOhFMtq4wMz9Le/ko5y+uc/D4PsrRJlkrY/eZ98nhlee9Tns/ubGxMRP38R+cmso/GN18RAsh3GS4/p1Spvc+9/6fsUvzbeXtiN7yPLujIRsXNlm56S5GW2tInTBz5E6cMwRXR7KCq6mHF3DlNsFMMKPLBFchp4F2z+OIGGSFAJ0ilGDn+d+iOP/rdGcmzOxrk3QyRNLBBwHUMbV0Fb4eU0+2qXc3KbeuYse75HN9usvLbP76B5nLD+Oe+TTm6ScRkwnB1mBqRF1jxmNCKuhs7nL+J36RUBmEUkilkcLj7TAGdKUQSYJUCTpJkEoy3Fzn2F2v4soVg2zlzC51qYox/baQzz3yc17p7FCvpf+vBqKQX5IBQgji3nvv9SGcydO8++Bk44VQX/mM7PW7CAz58iJnnzrNwqHbCQjqyQ7dleOkrX7MaIKJMHJweFNgR5cww7N4W0FTqU7/Y8oukQKpE0IwbD79MMqcYfaGg8jEYukiZl6OnnsjeukbkP1bEZ1lZHsR3ZqJNBUdCMLgijFB9Rif3iTfmYEzp3AvPIsUglBOCEUBZYmvKqhr7GiCziTu08+y+rsfJut1ovtTCoknhBKhYuoqU4XMEnSaYsoJQglWbrqbs+fWWTqyH1+NyNs547MfU4O157xKsv9tsrV1A+BjJvlFGuDRRx9VQghfFTM/qHR+87mP/Zqbn80lrqCz2Gd7t2C861g8fDOT7XWSvENn5SjOlpGjIwRJaxaVthuDWryrY41FbKxc8/kgkAgZM5atz/4yeTagt28/thoi2neQzL8ela0QVA4qQ+gZpO4jkjYybSPTDKll3LUuIPNZzKktkvVdqtNPI4LHjwf4YhKNUE7wZYEvSygLzHiEtobt3/skwQeEFHtwxhRzEolGaoVKNDpPSZKEcmebgyfuYDRRWCS9+R7OlMzkXpz9yG94leQtmYkfa9BS8UUZIATEvffe60K41Fa69Teq0ZVQrD4hZxfnCJSki4ucP3WB+YO3ELzAmZLW4hF01sLZCSFYVJKjsjl0axGVZhG1FAEZXIQcxDWPP4WZZZKxfeq3SMUanYV56skGcuEbUQtvBUmT3weEX0dKj0xypExBaoSWSCUQMkSszQjqywPclau4yRBfFriiwBYFvogLH4qKUJb4ssQVBXiDXV3HjkukbnALKWNqPC3kVIpMElSaoPMMZ6PLWjp6F5cuXmV2ZQFfDun2Z9h94WNqsnPZ67T17WW5e0vMJD//FHyBExCUECLU4/a7dNLat/b0f/OdzEmVBJJ+znBiGG+VLB48TjHaQWc57YVDeGfA1+BrBAHvJg0iGRDBIfEgPEL4xueLvRxcJhnjK5/Bbn6c3tI89WgN2bkR1Xs5BEUQCiENhHUQBpScJk+xYJsG7og/ECzYUYXZ3SaUMUvyZU2oKlxZ48oaW5XYosKUFbYyeA/W+whNyCZ5EBKhJFI0htApQqexR52mqERRDLZYPnqCnR2Pk5I0lwgcWRiJtWc+4pXOtPDh+/+grPMLuSAXQpBSyb+Ot+ye/zizC3M4OySfm+fK+St0Z/cjkwxXF+QzSyTtWbytEd4hvMdVu/hiA1/GKleIgA/huobKtEslAEXwlt1T72ZmvoUr1xFSoTs3QPk5qF9o4OVdCON4goKFUBOaB8FG14fDVSXBG2wqKQYj6sphy5pQ1vjS4CqDKWtMUVNXhrp2GOMiwWK2h27nsRUhG7coJELHwBsDcoLUGpVmJGmGKwuSNKOzcJiNtS26C31sucNsv83m5z6kvCuCEHx3GAwWm1Mg/kADNDlrMMX261Xaumdw9bT3u5dUu5sjZE3QOduXt5k7cIy6HCMkZLP7msKpIoi4sMHVuHqANcOmK8W1jlZwERKAWBskKaO1zyLtKrqVYsttZL4c4WO7AWGECENwm4ABSvAFuILgC3AlwZUEW8aesS/xo22yYwsMioJgHKa0mMpgqhpbVtjSYCuLqT117XBIat0mu+VGsk4e6UZSIFSTJsvYvJFKILVCJgkyUahUo6TATEYsHbmZjatD0naL4Ata7YR687QYrZ93Sd7vl8q/6wv1YL5gEPaB7xEyYfvCkz5LQQhD0skZ7kwIRtLuL2KKETrNSXrzBG/2dmAQvvHzIqabTZNcTLtVDcIZiVUeQWB84aO0Zzu4ekxAI5MFgi3BRRwpmCvgdsGOoB6CGYAdEewEbwu8qeLf9w6VwOTSWfq3LzLclzPcGeO8p6otprbUxjW7HuraUhtLe+UQW+2MI9/6BnxdI5VCCAVSI9M2Is1jKipV83+NlAqhNEIpqvEuvflFapcxKSvytkZISyoN22efFg1r4Lub3e++oAFCCKI5Ih0Ibw+hZnj5lOz1u3g3Jul22by8Tj6zFOszV6NbfXTaIriaEEL0Dr75/eUWvtyICEOTBAQpGkQ/EIRDKIWZrGMHZ0lbLVyxi1AthEoJroJgwI8JZhXsLsFsEeotghkQGgPgSnAVwVu8NSStBLO7Sj26yv533cMFSkaDCuMEpRWUFkofKJwl5Dm947dydnOHw9/3TSzfdRxTGZSOi6uSHLt7Bb+7gcha0QAiGkKqJNYLWhJMhRCBdn+FnfVd8l4Hbyd0e222L3xWOVMEJfUrqIa3CCHC9cFYXp96Athq/KasNbO/HGx4O7gk2702LpSgMnbXtunM78fUFQJIOn2k1BBs07lqUMtqiJg8iz3/Hlw5iFlEcI2vdk3b0SOlptq6gGISjVKXSJVHxps38WfsgFBtEswO1NsEOyDYMd5NohuyVQT4ggXnQEJ7XrP55BN0VjSH/sprudQNXNkdMaoMFeC0JnRmGCdtntu6ysEf+jPc9T3fTDksEToheIFUCdX2Bjvv/znKT/8mdriNTPMY+BuYWymJUtGjmHLCzPIBdrYmJHkOoaLd71BsnKUuBi5p9ZRD/pnfv+57n9x773Tox30bQodysO6FHaGzBKECdeWoJob2zByuLpBaoVu9hiJyHTkqOES5CtvPU+4UCKVw9QiCQ057sk2TXEhFtXuBJBUEWzdMNg2uBh99fTA7YIZgJwQ7AjckuBGYAm8rgjOxueJjNuStI5lJyFo1ax/6MO0lx7Efeh3ybcfY3p+xmXm2M8dWp4R7b+F1//7vcddf+p+oR2XMcNIuMu8SvEd3Z6hMitw8h3nh43Gxpid62jtSEqUFthzTm5ujKjwuSGQCeadFqHYpd9cFGELw77iuOf15McCFEERw/g1gRbF1WaY6IKUnyRImuxOESNBpjrd1U5bnBO8iyyD4WOXWQ2R5id0Ll9AHXo1KUgQOs/UsdrQ6zRVBxGLHDK+SZGks1IKJaaSfEFwMtNgdghs37qYgmBLqCcEW4Jpdv9fxCpEl4Ty9/Tmprlj/0EcpLjzH4mt6HPmuE+z/K7ey8r0nOPhdB7j7B76e5Ttupdgdx+wmyTEbl5icfxpUQtrt03/d2xntjJFXn8JsXUQqRcA3xC+BVAqlNd4Y0ryNkDnVxKDTFJVoUiUYb65KZww++LtCGO0TQoTQQNVyD/UUIpTl7k1IcbOpK8rdNZHlGQGDTDNG2wPSvBcTSeeQOkFoDd4hvL0GNU/WqK+cog592vuPQwjY3XOIwWOMnv71CMQJ0TRaDLbYiv1caxDT9qEtCH6EdyOC2QU7JtgxoZ7Ek+DK6KJsNIBwU6ZD2DthQXp6BzPyGcXkzHk2Hvsk2089g9nZgFDjJwPWnvo0wQWk1ggVexXrj/w89cd/geLsUwTnmTl6M3buGH7nCm7tVIwD0xpGqpiaShkpNUqStGaYjEp0loJ0ZHlCtXVJOGtc2mp3bCVeDcCDD4rrT4AESGT62iTvJc7WzozWRZJnhGCRusVkZ0za7jU7PiCVapjLVVNogS92CMNzVOurZPtuR7V7MbMpX8BuXMaJBVSaxpgRAsFW+GqIUCq6EohN+ca/CzsiuHEs7lws8oKtCVPAzxmEb4hb3jfcH6419SX0VlJmDrRI2xpf1bhRDZUj0TmuGDY+HYIPqKyFnzkCky3qMx/ETIaoPCU/cif1pCJsnyeYKp6CplKmAeumMELW7TMZFagsQQhP2mlT7F6NX0SB8G+8vih7cR3g/SvjGphgiwE6y6NPF4pqXJK2ugTnkU3bL4QY/IKv8a7AVQMYX6UuA+nKUYSQ2Mk6cnKJ4dWa3u1fj/BuSk8guIpQT5CSa4Hcmcb1FARbxBzfOZy1MTNyZaQuWov3rqEjesJ0XCD4psxoij7hSbvQWVJ0F1LasxntuYx8JsVXY4LzCFSsZbxj6bXfxLBqI4dnKK+8ADKhdeBGnMwR4038ZIBQaQOj05yC+PPeWrJOj3JSIZOEIDw6SzHjbby3glATXHjF9XxLef0/gvD3xG8ywtUFSif4EPBeYCtDknXw3jZHjkiYdRW22onB2I7xk0286pD05gjWEKpN7PYVRO8o+dwK3ru9F+9dFXe3JLoUPMFPd3hFcJNYYDkLPu764Bw4F9Nd3+x8H67jTfB5Qy2+KaxUGkhygUokOo2zY97VewQAVxe0FxcRizcRxru4rXPgIZ1bJrQX8NUEPxnH/B8R40BDlhECvDekrTamdg1O4kiyDFePCNYIX5cEEW4NIbSEED6EIGJgj/9I8f6wtzXBGoE3qLg1cd5jrYvAmvcNxzLg7QRbbkcETwp8PcKVA9BtVJrjnSGUm7jxiGT+cOO2uBaEm4WVgsiSCAF8HQ1jPcEacJYQ4vfhHHjbVLyh4RBN2dLNSQiRorVHSWwAP7FHd4wPpTXBlHhTNnwkiwgGIT3pwgFCbQnDLbz1qFYX0ZkFT1Oo6aaFKvZ4S0IIgvPoNMXa0KwRqCRt/k4lTG2QQszD9vLUDV1PJOoGWLamxjkjgnMIqQheEIyLbTqpCd7vWdwW23ER4zPRj9v6OloJ+GKEqw0i7UDDzYxGl3jb4DiEuKMDcdrFV4RQIUKTGflmCqbh8sRFD3upJ9dxgESYup5poJyy7K6x7UIg0ldsSTAlskkrQ1Mkpq0EAbiyRBBiwZXkcfPZmEQEee09TqdzIlkvadxhY3gZ2RzOW2GdCTrRLWPkyp4Bpm6orseHdaK7ztoQvBMhxGDrvcVZF8lmzRud8m6i9ZserhSIoBDORPzfO1AaVxqkKQn1JAauxlUIIXCmACxBiob736CZ3hO8izNfIQ7gBU8zkOEIPlzHnW5g7Sn9sMnTpbwGe0eKi2hS1fiQShF8ha3LCDs0yHjwHm8KhAg4HwOsdyY2mZwjyCTu7mbmXlxPPhUxFd87HTLEbwuhKUCDQ6SEoG663gDNhhGJlFJNj3M8sXH8J1gTWTQh7NHFr7HFmwX1QNIiOJB2iKsmyCTB6x7C17idMwRXRz5OCAQpscX4ujdu4oudYkWBazubcF0P4ZrxxZQz1/CJggwEOaUy0tATVew9y6ZW8Q6c30siTDGOP+/jxvJVhR+sAgrRmUcmCXYyRPkhLghEq9PwlK6nzovrEpvpv2XjF/zeIYk0bolCZNcXYjEdCuImRIb33oMkBIE3FltUuLpCEHDONQQaru3Chrvvg0O253CihTK7mN11pAQ9ewQbEsTOs5TblxBJBkEgRYIZ7aAT1biTqSvT11FUJEIogpDx9DRcHyEiUy66gaYnMO0tN4/QsOmEEA37ojldzu7FMSUD9WAHqaJrlTplsn4BZTYpTE5+6BaElNQ7a0gzwIicpNcnmGo6m3NtcZt1CN7G4CwaCrH3SKH2OoEx23QnPr8S9r5DRC9DxME1zhhcbfGmboKuiXFhOoniG94+iuAdutvHpotoX1CvPYu3lvaBWyj0EdJqg9HTHwCZxRcsBNX2Kmkrj8N4ISBkCjoDlYJqIVQXodogEgQZyCQilFJFqLhpoEeaYYNWyojCqkZGQujGECpiOME2k5Ye0kxRbK2BzPAIPIrR859Ajbep2zfQO3onrq6wG2eRpsLnC6S9XsycmnmGWH03gyJS4axBqTi/Fjx4Y2LWJNV0qhaE6H6eAdx0DigIpNQInWKNxdYBbwxagqlKkBLvGl/auBPwBGeQWiMXborJzOqT1INtkvYs3bu/javbPZyTezwg7wz11jmymQ6uLqLLTLuIdBaZ9JHZPCJfRGQriKQNugWqA6pD0C2E6sQOVZIhkhyhY89WaBX7w0ohlNijqcvmc5oTYI2jNTPDeO1sDMoyRaiMeuhYvxxYeNP96FaPancHRpcoC0965FZEErMdAngfmuwtukqlFbYqUUnM8IQHV5fIJIs7oHGnPuA/f0RJXgskQkpU2o5TJl7iS4NSkrqc0FHLWEJ8EXvxIprWm4r2kTvZOfVBOvUa47NPkL3sG5k5ejfZn/+HJO0e3tSotEWxcQk3uUjaPUS1fQlkQOVLyGyekHQQOkPqBBlmsSIWZ5Hh0QBv3saOmK0RyoCscRigxmERXiJcQDqQxiOcQDmJ84ZgDbasaPf6bL1wmnJ7g6TdI1jDgbfcj33920l7s3hnKC59hnRyhYHpsO/ml+Nruxd4ZWMA7+OAidIaU0zIMtXUKjm2qpHpbBODmlmHL9iQ2WtcSQIC2epTVwaEwtYlWZpQj4YReGr+cJQJcA0M4PCmJJldRB58JdX2iPKZR6mHO3jvSXuzIBXeGlSas/nsh+jMZrEesJPoOrIuurVE0t6P6hxEtPYhW/uQ+X5kvoTMVxD5Cqq1jGitILNlZLaEzBcQ+Syi1UVlOTLRyEyiMoVKBTKLD5UppARfl9iyAqXI05r1pz+MznK8rZCJIu3NELyl3LnK+DMfZHzmMtmJ15HNLeOMn6IGTZHqm3gYh8Sr8YislRJMjRAKU5QkrX4TL8K06hWfdwKUxF5fQWa9Rcr1mqyjqUcT8pZmd30nZhVB4JuKFO9wKqAIiCCwVcncK+/j4pXLCJmitIwZjo+glco6TDYuMj77IW54xQ3YyRZSamTSwhRrkGaIMIdwbYKU8ZXqPiT9eDqDJ9AMV7gq4kG2JOgRqCFeKpQS0Q3JJmdHgnQ45QlS4HxNqA3VaEJ//wprn3k3K3d/DVIlOFNEfElAkqWUYQmx2OfQ6+7F1AVCiFhZh+gFRACVtrGVQSAxk13aiwnOxHhZFSW9w4vN0MhezmOvN0AcfRPilHIVQkgVvCOfWWJgPFKmVKWh1c0x5RBvLUJGXqa3DqEdUk3FMkQ8DUnG4Xd8b8w+RMR3ouE0SsGZD/wHlg62kBqMLZGtLiJNEYnG4ZEyQ6Z9RDaLkDlCZnG8yFfgK4QvI2Bnhwg7Aq1i/ElTfKpRiSSkBT6tUKlFJRapK4xyCK0QTiOUwUwmpPkMnbTghXf/J257x/fhSjvNVBACbvwz30nwBm8twVQN2tcgIDag8llsWSJ1EuuEqiDvLmFrh9IKYzxpfyViaGmUXsC5Zz7vBIQQDMEHZKx8s5lFAikgcSaghUD6imo8Rmc5rh7jrUM2pyA0g2/BS7yzDSAmkc3OD96R5Bkv/M6/IXOn6R+5jboYk/Zmkd3DiN5xVOcYIltAqByEI1TP4Ycfj+BcMARfIbwhvtTYhw7OxOecA9cUPM7Ez5GoNEWINHJ6VI0YG6ggCIvWAVtZ5o8c4uJnP8Zzv9vh+FveSTUeQWjSbm8JLhaFNMoswXuCc4ikg0z7lLvnSfMO1WiIVpYk1ZQTAbXDkZLNLOCDQ0cOPCpJqusN4AHSNFysSztKkqRXF5OgWz0Rsj6m2kKKDGccrVwyWF9j6cbjFMUQZx2qiQU0wUh6tYe5BC8JKrq1JG9x/gM/D4NPsP/lx6kHq5Hu17+dpH8X6BkwI0K9CTh8fRE3fgLhy6bh4gjBsLf9pgZvhDuCbb7NOIJ1BOfjfLAX4CTeCURoqDCuxgwrKkYk3R7OznDwtqOc/8z7OB0Cx978zZSTcVM9TwvPEFVZpouvc1TSjZI5piLpLbCzeo72TBJdlMgoixLVWUS3Z5oNKRS+xgv/wnTfXzdKsz0UYWZTJklPSBEEWmRzBymurqKzDuVol5l+i/WrF9h3820EVAMRe4LzeOmQUsXFcYIgYmbtsaStLutP/R71lY9zw2tuZrJxASEdqrtA4jVu8ELDv5RNplOB2UCGiJT6Bh8SroqFlHWNShZxMMOGSIqwgmBDzL99iChpAG8t3np87bCVxZUWW3pqI6gLg61qnJ3l8J1HOfPEe7iyuI/FW19GNZkgp7PJjUEJAqFbEBKCE7i6iPiY0gyvrrK80saNa4TuUgzHtBZuQagEhEAliXDOVUmaXNkzwLRLL4QoTLF7Uer0RiFkCCHQXb6RzQsfY67bY7CxxtzKIpcvb1IXE1Sa4+oKbywysQSlm13qmorWx2YOCXa8xeZn3sPhuw5R7m6DM8i0hVIaYa7i64DzDm9thD7qKgoy1RXBuqYgrKmLGmdckwB4ghPX0BAfK2YpJFJphNLoJEOlGULnCKnxeUAqi1YVLoyo3QhTG2RhkJOSup2x//gKq598hPljtzUduqmqoIwFHzJqE7k4z+yKETpNGyGpHdrdJSbDCfn8PorJkMXbY1dQKBV0mgjn7K5ivPb7T4Bshm8/i0i/VioVqD3txYNcETlCeGLab2nngZ3VSyweupHx1irWWJSxeOUQziGlA6dAeoKMo0XDS6dRYUCSL1LtFvg6YIoCu1Ziy0vYso5kqcJSVx5j4o6OGFbAGLAmoAk452Mb2L+4AyAEaB2H71yALJWkqUSnEpUodKKaYi3SzEOaont9QlFSmYCuA6a0tGdnUauXGW9u0p5fxNV1M0XZxBfv4skLApzFjHdpzc6xdfY07TxqG5k6oKoKJ1u0lw7GgXDd8irNVajq52B53Gx6/6JpPi/E49N2vxCCtDVDNnuYavwsSXuW0daA+cUeqxdPs3zsBAiFq2tcliCsISiFVw7pHbgGvJGKcnebJBOUWztceXYLVzm0gLpwjEee4dAzHDtGE894AoUJWBercoGgnNR0hePIYhorcAm+0Tn0Qey1IKe0hTPrBqEknY5Ga4HSAa1AJ4IkgVZL0O5Kej1FdyYhzyW2GlHsePJumyzT2EmJWG6BaYQBqZvuW4MIE38muAg97Fw6xcq+nGJ3gFAzjAc7ZPN3o7POtHccEBlI86nG6yigMcDJk3EjSfFRb8ZOKqmE1HhvmTl8B1uPf5rZmVnWT61xYGEeqnVGW1dJOz3McIskT/GJRlgb0zzvwDewbPAIqdi9PKDcqbGVwRjJ+TMVW9uGydhjbUQQZTNUnWpFnjYIplDY2rF/STM/H59TumnoeIEPEmsbkDMIlBSUUnB1x9LtpSgpCSFgvacsPZORZ2crkoRTbWh3DItLKYeOtsBMGK5dpBq6a0Bx8HtyOLEPFOsAKcCMtsg6bYbra/h6hzybY/PSiM7KIoNBzfydt+O9I01yRNTZROAf+zy1FNGoQKXps8+YyfHzeat91Nalt5WXvX3HuKrnQY1BthivD1haaLN26rOceP1bqAY7mKpCpAlCOoRxcfbWOSQSW5b0DhzlfNUml0MWV/qcPlVy9lyJQJJoRacjSbRAaSL/smEaCKmoTKBMBbNzmqRtSTJI8jQypJ3H1WCqgK3AB0mQguXljGHtaXVS8jRqzPnQZEUhgPN4F2cJbOm5cqFkbrHN/mNdhlc2MOIg3eUD+KqMnTXn8D7E0+avNZNMMaa3tML5T3+c+fmMyc4YYxXWeny6RGfpyJSuE7TWylSjKsmyDzesCP/76wAlhDB1sftRkbZvlHLXS6VkyFp0D93N4IX30V1ZYuPMWY7ccYi1Fy4w2t4g689RDzZIMkPQaZyItw4lBB5HqGuS7gzHv+W7OfPuX2B4+jIL/Zz73tJnYzMw2HWURTwFYapo0rieRAmCc/R7gu4sdJcWWL7za9DdHDM8hZtsUu9OKDZKih1HNQkEKZjppHS2DCpJSPIE6wxYhwsWfCBJIOsm19xQXwI1V88W0LuJY1/351BJiqkncWrNOfCNfHUQKJ0x3lwja3cZbW9RDS7TXuyzdmaD9tIBRoMx7VvuQ6UtpEoRUoa03RJV5Z6Tsn22oYG+2ACPPvqoaAzx6yD/ZyGkkCrF1CXzx1/O8889xr55TZAJo40hK8ttLj71OLe+6RupBrvUZYVIs1jOWxvbgSKAF5jxmM7+G7jjz/8Nrj7zJFunn6TeOs9sd8zCTIi0FDQehfUK51XE65WiLj3lSNFf9sweXWH2xD34MMJmF7DjOLESjMbWHlsHVC5pzyUcHOd0F7rkbYV39R4coqjRCpSMxaLzinE9Qzp/C8svfyULJ+4BCaaKi48xTQEmInUlaeOqknoypL+0zJkP/A4Lyx0m22OclaR5i9FEs3Lj3bGu1QlSKo9qSyXHv9mI1aopHKGvoyY6gNKI3yUMdtNW3rfWBCm0SDqzzBx9FcMLv0f/4Aob585y9O4jXL1ymc2L5+gtLDLeuIzKSoTWKCFxJg45SAygsZMxMkk49Mo3cOiVb6AY7DJaX2N89SLF5mXMcAtX7oKZkIgJWjt0AnP9hEnLkfdaaHUVv/MYMpcosY2XJrY0xbT/ZGnPdml3NIf3GdL2DrW1WAJWSJxMCKpHaPVR/SWy+QN0lw/SWT5ANjOLIGDKkmAiuult1KDzLjJDEAlCKiYbF+j059i8dB5fXqW72Gft2St09x+lKGraN3wNaXsm9pKVRkmlXF0SlP7PMeSeDJ8HRUwjsxBisy5236fz/repSeFkmmk7KVm85TU8//zH2Tcn2byQsLu+waEbZnnuicd4xdv/LCptU4+LyJYLNN0fjUijlIxE4a2lHA2QUpG0OizefBvLt98d2QbWYsoSU0wwkzGmGGOLIc6UuM0rFFc/TD84JqsfJeu18R7MxFENHOVuRW0C7X2LtOZbFMOK7NZvJOnN0k5byFaPJO+QtDskrRY6zZCJapBYi6srzHiw19WKctSRZ+q9x3sJXqDyjHLrCniLSjpcfOojHDo8z+jyVbxq05rrs74Dh4+/KgqLJDlSaZ91Z6SpzbNpe/aJEIKQUrovKFk2dUPe8zME8U6llFA6RaqEpD3D7K1vYvvU77J80zE2Tj/F8eU+8z3H849/hJtf80a2L5/Djsd7g9aqKeFlklxTvgqaIAS+YbghBKgYcHWekXa6KK0RKolUcCEQWvLkz26zu/oE7YUu5W4BAeoiUO46vGiz8vLXkGaOq5/9MNmNb+LEt30fvqyaQs1FyMIZvKtx1mCKEnxATjmlhDiYZ10E2pxvYPdmoCfJceWIcusyswcOcupD76U/E0icZX17xNzx2xnujumdeBtJpx/ni3WCktoL3ZXC7f7cVMgjhGC/oAHuu+++6QjNu81k+2za6d5onfEqyWQ9KVm8+RU898KnmckH5P1lrp67yrFbj/LEp55n89IR+sv7GKxeiDurPW2mOzQBSKOInmomBFSAKbfS06i+ReDL1eJa/xePSlKOft2f43O/dIlg1tGdDrZ2OKeQ7ZT9x19J8IErn/4QJjvALW9+B/XOJs7aFzf2uUbgldO2eriG9+AsfgrcCUeoJvgm6CIC47UzdBfm2Th7imLjLMdOrHD1c8+T9JcRSULFEss3vQLhA0pnCKmCThJlq2GV+PQ/vliB8AtPyARACSEqhP6XMukipfZap6gkBanY/4pv4Mr6kKWbjjIce4ZX17njzv08/7FHccaS9RepxyWumODqCmcszhi8qZterI0KuNbtKeAG55oOm4PPY7hJbF2Rzcxyy7f/DYrsNnauTKhLG9uYIrD+zEc5/9H3I+Zv4/b7fxCVtXHONGSFqI41nSMTPv5t7DXF3eA9GItIZkk6B9GdJWTaxTtir0IqJqvPk+UpZjLihU/8HkduXmayfoWyEMweOMDmZsHiPW9FSolO8wiDqMQl3TnhnPtV0W6fa1y8/0O1IkJ4QEr5kPd+d8GUnAmu7FaTMXUxFvV4Bxcsq598L6x+hFQnDM4+w9E7DrA9Cpy7HHj5N72T8cYmthyQtVvoPENl8TjqJP6fRIFSce5KStCi4VcqpIq5PMiG4NUoqISASnMANj73BDvPP4kZbOJ8IO0vsHjiFSyciJmHc3VsxPjGAHvAXFPVTucZGmqjtzUimyWdvYkQFLiScuMM3laotM1k7TTBVGTtDh/7zV/myNEZ+i3DpadXaa8co6xrxJE3snLPW9AqIevNx5iT5j7rzUnh7GtF2vnYF9KNEH+YQko12flnaav3Q+PNS9bUlTaTAdVkG+cNZ9/3c8zqLcrtbUS5xoHjB7m8WrBTzXLXW97O4OoarhqTtbNohCRtHgkqabTelEJo2Yz9xJYeYjqd2MydColERDIUASEUOsvjKKw1sX2apuADpixi5d1U4FMgbW+Xhzh0zRTTb+bUvPMk/RtJ+jdG8e/tc7hqhE7bTFZPE4oh7dk5Pv7bv0K/HzhyrM/6qXMUpk8202XbLnH4Ld+JVhl5b460NYPOcteZW1F1MflA1pm7d4r9fFGT8g8++GAIIYjKyn9gytHVrNORSmsvswydtkFIDr72W9jchd6+Zbyc5erZTQ7sn6HDJs/8t/cys7IflXeoxiV2UuKqMsoJ1xW2rPG1iRQRG/F7bz3B2MhacDEWYD00X4/Pe4KzmPGAejzEmshZMsMBZjxEeAvOg7WNW3PXflejvBucjfC0i0mANzXeOcx4g3L9FMXVU3hr0FmP8doZgi3pLKzwmff9NjPdwLHblql3N5nUHXpLC2wMFPtf880INEneiZmP1midClMbL5L0b/5hm138Ufpw5Wj7b2Wd/j+abF20xtS6ngwxkwG1KRhfOcfVx36RA/u6bJx7gVZbsnhgnnNntqjTfdz+5rcx3tykGm2S5ilJnqOSBNlMjyiVxEJFS1BxSILpUPSUgNU8hJB7hFdx/csX1wm8Nvtrj6ezR52JrVIf/DV2nHV7jAbviTykpIPOZsB7xpdPIUUg6/Z4+n2/RZ6WHL3nAL7Y4OKpHdqzh1ld3WHhNe+ivXyENGuTdfskeQ+tE9dZPKiqyfAX8s7cd/5hkjXij1LKApJ6svMprdUtk8G2N9VE1cWYarKD94bdM8+w/clfYXm5x9b5C7RbjtmlWS6tDhiHee687+2YomS8fYU00SR5nDKPI/9pLFS0ipwepa8NSEt1TQ9USJANJi+ukziY3iEjQiT+TnPGqbRlmIJpjd+fEnx900RyloBEJjPIfDYSA4abjNeeJ+90QUiefuS36c9qbrx7P1JMuPTMOkm+jytr23TveDvdIydIVUbWnSNp9dBZFvJWzwuVFTpXt0Pr0pSB/scRbFJCCFfXgzclKvtANd60dVmpuhgLU46oxnEuYOvU4+w+8V9YnG+zs7qKVpa5ffPsDEo2Bym3vvltpO0uw6uXkXiSLEVnCbIJyjKNzDGlVEOoUntCe6CuwRqiIQIzFXSVkSGxpzAa9nhK0x61bIixhKnfB+cszgeEaqFbs6i0R3CWYuMc1c46nflFxttbfO6x93PwyByH7lhB6prVZ7eQzLJxZYfslq9j5tjdSKA9Xfy8Q6K1bc0f1uVk939vdWb/xR8l2PRFS5ZVo62fSjv9759sXbamrnRdjDDVOBoheLY+9wl2P/UbLMxl7K6t41zB4v45HIoLawWH7noD+26+lcn2JqYYorVCZY3+jo7j/5FKoiO7rRkFjZPqjUFErF7FdaxoIVx0MUwJwyEOjtAIwoZpwhMN4J2PkEI+i85nQQjMYIty4wJSQdbtc/Hpz3Dp6U9w7Lb97LtlnuArVk8P0WqOjbUd8uP30b/pZRACeXeWtB0XX+vMdeeXVV1Wv5e2+2+ZMt3+sPtovhgDNAOZJKYcfVIrbhvtbjpXV6pu9DWryQ4B2HnhSbY+/qsszEiG69tU4xHzy7Pkc10ure6Szt3AsVd/LTrJGG1eJdgKnejGCI3qidZx8lBFoYwXKSA2Dxqxj2saMOH6OSvC3tUmzb9dwAUPMkOlM+j2HEKqeL/A1hreVLT6s5TDAc997IO4yRrH79jP/MEWxWTMlbMliZ5nY2NI99avZ+bGu/HBkbf7pK0eSd5FJmnIO70gdTa2wb+s1Zp94Q/KfL5k4dbpzRGj0dY9edr6iK1GSTkZSldXwpQjTDlqjBCYXDrNlQ//CjNpiSkrRps7dHs5c/v7jMY1OxPN0q2vYt9Nt2JN1fSIa6RUKC2jJo+OrkhK1cAUjTH2pC0btZXp0otrswt7A3vN+GwQMt49k/eQSTdCdtUEM9rGW0ve7YMQrH7u02ycfpK5hYT9N/TJ2o6NK2NGgwQtEjZ3DHP3fBPt/ZH7mrZ7cfGzLjpvkaa5yftLST0afEfWW3j4ixHs+5KUc6e/cLS78Zc6M3M/XexeMaaqdF2Oha1G2HJEOdmFEDDDDS4/9mvk1SpZqtm9uoEKjtnlPlknZWOzoE7mWbn15cwfOELwnnKwiysnCOGRWjbxoGFAy6lLknEQZE+Uu8mKQuP9Q4wDQoiIJeksDtQh8dZhqwJva1SSkndn8Qi2zp9m68ynyVXB3FKPPA/UxYSrV0tUOo8zNUPXZeUV34SaWQAkWXuGtNVBZ12StINKE9OZP5TUo51/kvXm/9aXop77x5IuLoZbP553Z//2eOuSsaZKTDXGlgW2GlIWw8gqczVXHn8v9cVP0p9pUY0mlLvbtFoJc8t9XAhsbJXYbIHFY3cwf+hGVJJEJHQyitWpiHeETTtke4YQ03ZlUy0jGim0SJVnyudxdo/6LlVK0umi8y6mqtg6f5rRpVOkakx/rgWmYrw7oqoDNpmn1esx3N5GzJ9g+Z634BpIImv30XkbnXVI0jY6SU1nYX9SF+PfSFuz73j00UfVvffe677YOwW+VANcuzNgtPOf0073nePNS8aYOrFVga0m1M1psLYi0ZqdF55i88n309ElrTyhHGzjyhHtTotOv4N1lp2dgiJ06SzfwPzhG+nOLaGUxtkaUzf0lIaBHFvXYu8kcJ3wX6OJFjMklaDSDJ3FwshWJYONKwxWz2KGV2jnnpmZHF/VjK5uMBnViM4inX2Hsd4ynjj6t7yR7sFbqOsSleSkrS5p1kVlLVTWRurEziyuaFOaTyeFezNzc4Mv9S6BL1luPYQgTp48Ke+/H0z51oeTvPPO0caqsbZKbNXcZFRPMFV8qETjiwHrn/kg9drTzM1kaA2T3W1MMaHd1nR7Gd57hqOa4SQQ9AytuRW6y/vpzC6SdnroNN8jdgfiaGqju7In/jSd18V7rCmpxgMmm1cZbaxihhskqmZmNqGVJdSTitHVbcqxRXXmae87jExThoMRevEmFm//WkLSwlQVSZqT5F2SvI1KW1FjWinbW1rRtnKfKrZGb505cGD9iwm6L8kNGtdNVoq62D2ZtrrvHG1cMtbUia0LbF1i6wJTR9cEljRJGF89z9bTH0aMLzE72ybRgsl4QF2OyLSn001JsgRrAuORoSgs1kmEylH5DLo102g555F8JVUcnWoANVuXuLLE1yNwNUoYEh1o5ZDmcThjvDNmuF1grSTvzdNaXCZIzWhUIForzN/6BrLFQ9RlQRCCJG2h0zZp1o5ksiRD6cT0FpcTW9tPFfXoG2ZmDm5M79H5Sl5hIoFw8uRJ+Y5vftvDaav3zuHGBWttrbyphK0rXD3BmgJTFnhbonX02ePV59k5/QnCZJ3+bE6rkxN8jalGBF+QpJC1UnTajIuagC0tpnKRtOXDVMVvT0Qppq6BNNOkWRPAsZhyQjUaUo5KqlJA0ifrzKLyNlVtmUxKVGeJ2WOvor3/GNZ4rLVInTeyZC102kKmLXTscJne0kpiyvLT5XbxDc3O/6Iynpf8FqXmJiFOnjwpvu1bvvEf6bz1f4y31oKpquCcka6OAJwzBdYUuDqqEyaJRgnBeP08O+eexOxeppVDtz9Dq5MjEt+woEsQNVKGSFmRAtUEYCl0w/0X4EOEFYzBmhpnLNZ4vBMgcoTsgo6ir2VRMR6OqCxk84eZv/Eu8vlDWA91VcdCMM3RSVx4leaoJEfIJCRp4ruLB5Sri18bXdn9y7NHjmx9uZe7fdnXWE3dkRAi1MXgr4H/FyJYNdrdsd5a7WwZr6KtS6afB1NAcCRpQqI1ZjJgeOUM4ytn8eUOWQrtXpvOTIus00KnKmJBwcWp+elMsQxxmMKL5mI30cQJjfcCZwNlaSmGY8pRQWU8uj1Hd+VGuis3olozGBP15LxQDeM5RSd5pJToDJXmSKFc3m6rvD9HXZb/JP2xf/53xEMP+T+Oz39Jr7G6rpkvHnnkEZ22Zv7lZLD1VJpl/2525eCJwdVVhxRCSCWFaGS+ZIJTSRyStgZna3TSZuGmV7B84pWYYkS5vcZk+zJXtzaRVzaiCHgqSXJNkkS5SKliWhgQEdG0FlfXGGOiUqLxOCeQaZusd5DZgwfJZ1fQrQ7eBaqqoi4qQtBRWiFJ0EkLpTNk0jyUDkonrj+3qK0P23VR/EDWXvjFEIJ4AL7sxX/przIMj8T7ZXZ25kwmfyJJ9V8yowHj8chaa1RwtfC2itM1rsbZKuoHeYNoWNU6UfFkJAmEgK8LTDHETHYxxQ6uGmNNEYVAmmpXTo2b5iR5j6Q9S9LuofNelBgQAmcdpq7j1H8QeBFHcWVz6bPUWXNnZSQhCJW4LM9Ve24RV9XvHw+HP9BfOvRsCEEhxEt2A/dLf5nndQGpHG//WSXEP9Z5cnS8uUlVFS54qyJ7rt6TKXOhjk0U7wGLJCAbVSqpBErrGFSFbCbLG2XGpgIWjfuJ/XURaYTO4ZxrRmqJv1GoZl4snh6p0gYITBAqGkPo1GmdqJmFJeqq3lFC/r2//2M/8VMPPfSQn26wl3K9/kSus73u1g2/febMbHff/I+E4P9akuqZweYGxhjng5E4K7ANXcS7hr1mG+GO+Jhe0CYboE2IcJ06lti7Re8aKBSH8hpCDAhJQMU+g9DXFA+1jvKTOkEIHYTSXkolZxcXRV1bL5T+eVeGv9eamzsb7xEK4qVwOV8RA3yh01AUOzcpxEPBme9I80xPdneoq9I6ZyRRHERM24jTG1HjSJBrFFqiNM30RlX2ln+qX9FUxiICcAHR9JqbekHIZpfr+LxWCJl4KbXXSaJ7s328CwQh3lNX/oF2f+HDv/89/El86D9JA1wn1SuFEM8DfyFUwx+zxv0vSdb6rvbs7IKvKoaDAc5ZG5QTwVmp8GI6f+yvb6Y0BvAvutyTPbkcsacl0bQ2RSMpJlQceY1XKAWptJdSq+5MTyZ5W9ZlURgTfhWh/7+0NfPB6cI3l3W6P9E14iv00RRuYvqGwnC4bLT5duH5C9aa1+SdtvJlyWQyxpja+eBCiHxwEbwTBBdbMdMTMCVUTaVo9mRrrsmPRM0g6YVQASFFkiaq3Wqj221MWeHhs1LqX0qE/AXRmj39+93nV2JdvmIG+IMMARCq4Z3GmW/2zn5L8O6uPM97KAVVTVEWGFNjnQ0hClSEF1/02bSGmxqgUQRQSmmRpAl5nqOyqA4zGU1qpfXTSurf0Yn6tZO/9u5PTIuo8PDD6iTwUt+Y/VVngBcH6kcVvBi6DePxQUv1Kuvt18rAPT74W73zi4lSraSVXptcEfyBiaCtaqqqskrJTYQ4JZT6tE7UY8bbT7RaK6df9DoeeURz773+K7Xjv2oM8AVOhQQ+D0cPIbShWDSmXraT8maldear+gSJake+T7yozXvvpJZPhxCMbnWe877ayDJ5RYjFwRfqa5w8eTLc/xLdiv0/1EcIQYQQVMMili/R79OPPPLIS/L7/oc8AV9MTfHiKPtH/9j08dW+w/9/+2BG52JikZIAAAAASUVORK5CYII=" alt="Chuông Đăng Ký">
       <span id="topChannelName">Đăng Ký Kênh YouTube</span>
     </a>
@@ -1177,14 +1466,14 @@
       <button type="button" id="v10ChatSendBtn" onclick="v10SendChatMessage()">Gửi</button>
     </div>
     <div class="v10-chat-foot">
-      <a id="v10ChatTgBotLink" href="#" target="_blank" rel="noopener">✈️ Mở Bot Telegram Nhận Tài Liệu Riêng</a>
+      <a id="v10ChatTgBotLink" href="https://t.me/TuHocTiengTrungTaiLieu_bot" target="_blank" rel="noopener">✈️ Mở Bot Telegram Nhận Tài Liệu Riêng</a>
 
       <!-- =============================================================== -->
-      <!-- v15.3 TAB 1: FLASHCARD FSRS & SỔ TAY TỪ VỰNG CÁ NHÂN           -->
+      <!-- v15.9 TAB 1: FLASHCARD FSRS & SỔ TAY TỪ VỰNG CÁ NHÂN           -->
       <!-- =============================================================== -->
       
       <!-- =============================================================== -->
-      <!-- v15.3 TAB: HỌC NGƯỢC (NGƯỜI TRUNG HỌC TIẾNG VIỆT) TỪ BÀI GỐC    -->
+      <!-- v15.9 TAB: HỌC NGƯỢC (NGƯỜI TRUNG HỌC TIẾNG VIỆT) TỪ BÀI GỐC    -->
       <!-- =============================================================== -->
       <div id="tab-reverse" class="hidden">
         <div class="v13-studio-header" style="background:linear-gradient(135deg,#065f46 0%,#059669 60%,#0d9488 100%);">
@@ -1269,7 +1558,7 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.3 TAB 2: TỪ ĐIỂN PHỒN/GIẢN & BẢNG TẬP VIẾT CHỮ HÁN         -->
+      <!-- v15.9 TAB 2: TỪ ĐIỂN PHỒN/GIẢN & BẢNG TẬP VIẾT CHỮ HÁN         -->
       <!-- =============================================================== -->
       <div id="tab-dict" class="hidden">
         <div class="v13-studio-header">
@@ -1337,7 +1626,7 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.3 TAB 3: PINYIN · CHÚ ÂM · NGỮ PHÁP · BỘ THỦ · SHADOWING   -->
+      <!-- v15.9 TAB 3: PINYIN · CHÚ ÂM · NGỮ PHÁP · BỘ THỦ · SHADOWING   -->
       <!-- =============================================================== -->
       <div id="tab-ref" class="hidden">
         <div class="v13-studio-header">
@@ -1390,25 +1679,37 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- v15.3 TAB 4: PHÒNG THI THỬ TOCFL / HSK & QUY ĐỔI ĐIỂM          -->
+      <!-- v15.9 TAB 4: PHÒNG THI THỬ CHUẨN QUỐC TẾ 6 CẤP ĐỘ (HSK / TOCFL) -->
       <!-- =============================================================== -->
       <div id="tab-tocfl" class="hidden">
         <div class="v13-studio-header">
-          <h2>🎓 Phòng Thi Thử TOCFL / HSK &amp; Quy Đổi Điểm Chuẩn</h2>
-          <p>Đề thi thử tích hợp Nghe + Đọc + Ngữ pháp chấm điểm tức thì · Quy đổi thang TOCFL (0–700) ↔ HSK ↔ CEFR</p>
+          <h2>🎓 Phòng Thi Thử Chuẩn Quốc Tế 6 Cấp Độ (HSK 1–6 / TOCFL A1–C2)</h2>
+          <p>Trọn bộ 6 đề thi chuẩn quốc tế (120 câu: Nghe Hiểu · Từ Vựng &amp; Ngữ Pháp · Đọc Hiểu) · Chuyển đổi Giản ↔ Phồn tức thì · Chấm điểm &amp; quy đổi HSK ↔ TOCFL ↔ CEFR</p>
         </div>
 
         <div class="card">
+          <div style="margin-bottom:12px;">
+            <strong style="font-size:15.5px;display:block;margin-bottom:8px;">🎯 Chọn Cấp Độ Thi Thử Quốc Tế (6 Cấp Độ Chuẩn):</strong>
+            <div id="v158LevelSelector" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;"></div>
+          </div>
+
+          <div id="v158ExamMetaBar" style="background:linear-gradient(135deg,#FEF2F2,#EFF6FF);border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;margin:12px 0;"></div>
+
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
-            <strong style="font-size:16px;">📝 Đề Thi Thử Nhanh TOCFL / HSK (Nghe + Đọc)</strong>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <span class="badge-amber" id="v13TocflTimer">⏱️ 05:00</span>
-              <button type="button" class="v13-qbtn" onclick="v13ResetTocflExam()">🔄 Làm lại đề</button>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <strong id="v158ExamHeading" style="font-size:15.5px;">📝 Đề Thi Thử Cấp Độ 1</strong>
+              <span class="badge-amber" id="v158ProgressBadge">0 / 20 câu đã chọn</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <span class="badge-amber" id="v13TocflTimer">⏱️ 15:00</span>
+              <button type="button" class="v13-qbtn" onclick="v13ResetTocflExam()">🔄 Làm lại đề này</button>
             </div>
           </div>
+
           <div id="v13TocflQuestionsMount"></div>
-          <div style="text-align:center;margin-top:16px;">
-            <button type="button" class="btn" id="v13TocflSubmitBtn" onclick="v13GradeTocflExam()">🏁 Nộp Bài &amp; Xem Giải Thích Chi Tiết</button>
+
+          <div style="text-align:center;margin-top:18px;">
+            <button type="button" class="btn" id="v13TocflSubmitBtn" onclick="v13GradeTocflExam()">🏁 Nộp Bài &amp; Chấm Điểm Chuẩn Quốc Tế</button>
           </div>
           <div id="v13TocflResultBox" style="margin-top:14px;"></div>
         </div>
@@ -1423,8 +1724,8 @@
         </div>
 
         <div class="card">
-          <h3 style="margin-top:0;">📊 Lịch Sử Thi Thử Của Bạn</h3>
-          <div id="v13TocflHistoryMount" style="font-size:13.5px;color:var(--v13-muted);">Chưa có lịch sử làm đề. Hãy thử hoàn thành bài thi phía trên nhé!</div>
+          <h3 style="margin-top:0;">📊 Lịch Sử Thi Thử 6 Cấp Độ Của Bạn</h3>
+          <div id="v13TocflHistoryMount" style="font-size:13.5px;color:var(--v13-muted);">Chưa có lịch sử làm đề. Hãy chọn 1 trong 6 cấp độ phía trên để bắt đầu kiểm tra trình độ nhé!</div>
         </div>
       </div>
 
@@ -1435,7 +1736,7 @@
 
   <script>
     let currentStudent = null, currentLesson = null, myHistory = [], currentFilter = "all";
-    let CHANNEL_URL = "#";
+    let CHANNEL_URL = "https://www.youtube.com/channel/UChlNb-OnZ2dfwuRIOlJi4Nw";
 
     // Cầu nối thông minh: tự động chạy mượt trên cả Google Sites (fetch) lẫn Apps Script (google.script.run)
     const IS_GAS = (typeof google !== "undefined" && google.script && google.script.run);
@@ -1495,7 +1796,7 @@
       try {
         const res = await fetch(APPS_SCRIPT_URL + "?action=config");
         const cfg = await res.json();
-        if (cfg && cfg.ok) { applyChannelInfo(cfg.channelUrl, cfg.channelName); if (cfg.branding) v11ApplyDynamicBranding(cfg.branding); }
+        if (cfg && cfg.ok) { applyChannelInfo(cfg.channelUrl, cfg.channelName); if (cfg.branding) v11ApplyDynamicBranding(cfg.branding); if (cfg.communityLinks) { window.__V96_COMMUNITY = cfg.communityLinks; } if (cfg.capabilities) { window.__V154_CAPS = cfg.capabilities; } if (cfg.guideVideos && typeof window.v157RegisterGuideVideos === "function") { window.v157RegisterGuideVideos(cfg.guideVideos); } if (typeof v154ApplyContentVisibilityGuard === "function") v154ApplyContentVisibilityGuard(cfg.capabilities, cfg.communityLinks); }
       } catch (e) {}
     })();
 
@@ -1613,7 +1914,7 @@
       const ytLinkEl = document.getElementById("lessonVideoLink");
       const chLinkEl = document.getElementById("lessonChannelLink");
       const ytStatus = document.getElementById("ytStatusText");
-      if (chLinkEl) chLinkEl.href = lesson.channelUrl || CHANNEL_URL || "#";
+      if (chLinkEl) chLinkEl.href = lesson.channelUrl || CHANNEL_URL || "https://www.youtube.com/channel/UChlNb-OnZ2dfwuRIOlJi4Nw";
       if (ytId) {
         iframeWrap.classList.remove("hidden");
         iframeEl.src = "https://www.youtube.com/embed/" + ytId + "?rel=0";
@@ -1643,7 +1944,7 @@
       });
     }
 
-    const APP_VERSION = "v15.3";
+    const APP_VERSION = "v15.9";
     function v103GetMaxUnlockedDay() {
       if (!currentStudent) return 1;
       const completed = Math.max(0, Number(currentStudent.completedCount || 0));
@@ -1704,7 +2005,7 @@
           const jInp = document.getElementById("dayJumpInput");
           if (jInp) jInp.max = maxU;
           const refTag = (currentStudent && currentStudent.refCode) ? ("d" + currentLesson.stt + "_" + currentStudent.refCode) : ("day_" + currentLesson.stt);
-          const tgBotBtn = `<a href="#?start=${refTag}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#229ED9;border-color:#229ED9;">🤖 Nhận Tài Liệu Bài ${currentLesson.stt} Từ Bot</a>`;
+          const tgBotBtn = `<a href="https://t.me/TuHocTiengTrungTaiLieu_bot?start=${refTag}" target="_blank" rel="noopener" class="btn btn-sm" style="background:#229ED9;border-color:#229ED9;">🤖 Nhận Tài Liệu Bài ${currentLesson.stt} Từ Bot</a>`;
           document.getElementById("submitResult").innerHTML = `<div style="background:#ECFDF5;border:2px solid #10B981;padding:16px;border-radius:14px;"><strong style="color:#DC2626;font-size:16px;">🎉 ĐẠT CHUẨN: ${res.score}/100 (${res.correctCount}/${res.totalQuestions} câu đúng) — Đã mở khóa Bài Ngày ${Number(currentLesson.stt) + 1}!</strong><div style="color:#047857;font-weight:700;margin:6px 0;">${res.praise}</div>${expHtml}<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;"><button class="btn btn-sm" onclick="goNextLesson()">🔓 Học Bài Ngày ${Number(currentLesson.stt) + 1} →</button>${tgBotBtn}<a href="${res.savedFileUrl}" target="_blank" class="btn btn-ocean btn-sm">📄 Xem Bài Đã Lưu</a></div></div>`;
           if (typeof v10ShowCelebrationPopup === "function") v10ShowCelebrationPopup(res);
         } else {
@@ -2000,13 +2301,17 @@
       ctx.moveTo(W, 0); ctx.lineTo(0, H);
       ctx.stroke();
       ctx.setLineDash([]);
-      // Chữ mẫu mờ để tô theo
+      // Chữ mẫu mờ để tô theo (v15.9: tự đồng bộ Giản thể <-> Phồn thể + phông chữ chuẩn)
       if (hwShowGuide && hwCurrentChar) {
+        const displayCh = (typeof window.v14Convert === "function") ? window.v14Convert(hwCurrentChar) : hwCurrentChar;
+        const isTc = (typeof window.v14GetScript === "function") && window.v14GetScript() === "tc";
         ctx.fillStyle = "rgba(186, 230, 253, 0.55)";
-        ctx.font = "bold 200px 'KaiTi', 'STKaiti', 'Noto Serif SC', serif";
+        ctx.font = isTc
+          ? "bold 200px 'DFKai-SB', 'BiauKai', 'Noto Serif TC', 'KaiTi', serif"
+          : "bold 200px 'KaiTi', 'STKaiti', 'Noto Serif SC', serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(hwCurrentChar, W / 2, H / 2 + 10);
+        ctx.fillText(displayCh, W / 2, H / 2 + 10);
       }
       // Nét viết của học viên
       ctx.lineCap = "round";
@@ -2901,7 +3206,7 @@
   
     // =========================================================================
     // =========================================================================
-    // v15.3: TẢI SẴN NỘI DUNG BÀI HỌC 6 NĂM (CacheStorage + RAM O(1) — 0ms MƯỢT MÀ)
+    // v15.9: TẢI SẴN NỘI DUNG BÀI HỌC 6 NĂM (CacheStorage + RAM O(1) — 0ms MƯỢT MÀ)
     // =========================================================================
     let ghVideosData = null;
     const ghYearCache = {};
@@ -3252,7 +3557,7 @@
 <script id="v10GamificationSocialScript">
 (function () {
   const DEFAULT_AVATAR = "assets/logos/youtube.png";
-  const WEBAPP_BASE = (window.location.origin + window.location.pathname);
+  const WEBAPP_BASE = "https://buutammuce.github.io/tu_hoc_tieng_trung/";
   let v10PendingAvatarB64 = "";
   let v10ResetAvatarFlag = false;
   let v10LbLoaded = false;
@@ -3586,36 +3891,51 @@
   // 7. Chèn toàn bộ 8 Logo Thương Hiệu lên WebApp & khuyến khích mời bạn bè
   function renderV10BrandShowcase(links) {
     const cfg = links || window.__V96_COMMUNITY || {};
-    const items = [
-      { name: "YouTube", logo: "assets/logos/youtube.png", url: cfg.youtubeUrl || CHANNEL_URL || "#" },
-      { name: "Group Telegram", logo: "assets/logos/telegram-group.png", url: cfg.telegramUrl || "#" },
-      { name: "Bot Telegram", logo: "assets/logos/telegram-bot.png", url: (currentStudent && currentStudent.refCode ? ("#?start=d" + Math.max(1, Number(currentStudent.completedCount || 1)) + "_" + currentStudent.refCode) : (cfg.botUrl ? String(cfg.botUrl).replace(/\{\{DAY\}\}/g, "1") : "#")) },
-      { name: "Group Zalo", logo: "assets/logos/zalo.png", url: cfg.zaloUrl || "#" },
-      { name: "Group Facebook", logo: "assets/logos/facebook-group.png", url: cfg.facebookUrl || "#" },
-      { name: "Fanpage FB", logo: "assets/logos/facebook-fanpage.png", url: cfg.facebookFanpageUrl || cfg.facebookUrl || "#" },
-      { name: "TikTok", logo: "assets/logos/tiktok.png", url: cfg.tiktokUrl || "#" },
-      { name: "Instagram", logo: "assets/logos/instagram.png", url: cfg.instagramUrl || "#" }
+    const caps = window.__V154_CAPS || null;
+    const isValidUrl = (u) => {
+      const s = String(u || "").trim();
+      return !!s && s !== "#" && /^https?:\/\//i.test(s) && !/DAN_|YOUR_|PLACEHOLDER/i.test(s);
+    };
+    const ytUrl = isValidUrl(cfg.youtubeUrl) ? cfg.youtubeUrl : (isValidUrl(CHANNEL_URL) ? CHANNEL_URL : "");
+    const rawItems = [
+      { key: "youtube", name: "YouTube", logo: "assets/logos/youtube.png", url: ytUrl },
+      { key: "telegramGroup", name: "Group Telegram", logo: "assets/logos/telegram-group.png", url: isValidUrl(cfg.telegramUrl) ? cfg.telegramUrl : "" },
+      { key: "telegramBot", name: "Bot Telegram", logo: "assets/logos/telegram-bot.png", url: isValidUrl(cfg.botUrl) ? String(cfg.botUrl).replace(/\{\{DAY\}\}/g, String(currentDay || 1)) : "" },
+      { key: "zalo", name: "Group Zalo", logo: "assets/logos/zalo.png", url: isValidUrl(cfg.zaloUrl) ? cfg.zaloUrl : "" },
+      { key: "facebookGroup", name: "Group Facebook", logo: "assets/logos/facebook-group.png", url: isValidUrl(cfg.facebookUrl) ? cfg.facebookUrl : "" },
+      { key: "facebookFanpage", name: "Fanpage FB", logo: "assets/logos/facebook-fanpage.png", url: isValidUrl(cfg.facebookFanpageUrl) ? cfg.facebookFanpageUrl : "" },
+      { key: "tiktok", name: "TikTok", logo: "assets/logos/tiktok.png", url: isValidUrl(cfg.tiktokUrl) ? cfg.tiktokUrl : "" },
+      { key: "instagram", name: "Instagram", logo: "assets/logos/instagram.png", url: isValidUrl(cfg.instagramUrl) ? cfg.instagramUrl : "" }
     ];
+    const items = rawItems.filter(it => {
+      if (!isValidUrl(it.url)) return false;
+      if (caps && caps.socialFlags && caps.socialFlags[it.key] === false) return false;
+      return true;
+    });
     let bar = document.getElementById("v10BrandShowcase");
+    if (!items.length) {
+      if (bar) bar.style.display = "none";
+      return;
+    }
     if (!bar) {
       bar = document.createElement("div");
       bar.id = "v10BrandShowcase";
       bar.className = "v10-brand-bar";
       document.body.appendChild(bar);
     }
+    bar.style.display = "block";
+    const appTitle = (window.__V11_BRAND && window.__V11_BRAND.appName) ? window.__V11_BRAND.appName : "Tự Học Tiếng Trung Mỗi Ngày";
     bar.innerHTML =
-      '<div style="font-size:15px;font-weight:800;color:#0C4A6E;">🌊 Hệ Sinh Thái Cộng Đồng Tự Học Tiếng Trung Mỗi Ngày <span style="background:#DC2626;color:#FFFFFF;font-size:11px;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:4px;">' + APP_VERSION + '</span></div>' +
-      '<div style="font-size:12.5px;color:#0369A1;margin-top:3px;">Theo dõi đầy đủ các kênh chính thức &amp; mời bạn bè cùng học để nhận thêm điểm thưởng XP!</div>' +
+      '<div style="font-size:15px;font-weight:800;color:#0C4A6E;">Hệ Sinh Thái Cộng Đồng ' + esc(appTitle) + ' <span style="background:#DC2626;color:#FFFFFF;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:4px;">v15.9</span></div>' +
+      '<div style="font-size:12.5px;color:#0369A1;margin-top:3px;">Theo dõi các kênh chính thức đã kết nối &amp; mời bạn bè cùng học để nhận thêm điểm thưởng XP!</div>' +
       '<div class="v10-brand-grid">' +
       items.map(it =>
-        '<a class="v10-brand-item" href="' + esc(it.url) + '" ' + (it.url !== "#" ? 'target="_blank" rel="noopener"' : 'onclick="event.preventDefault();showToast(\'Link kênh đang được cập nhật trong Sheet Thông Tin Cố Định!\')"') + '>' +
-        '<img src="' + it.logo + '" alt="' + esc(it.name) + '"><span>' + esc(it.name) + '</span></a>'
+        '<a class="v10-brand-item" href="' + esc(it.url) + '" target="_blank" rel="noopener">' +
+        '<img src="' + it.logo + '" alt="' + esc(it.name) + '" onerror="this.style.display=\'none\'">' +
+        '<span>' + esc(it.name) + '</span></a>'
       ).join("") +
       '</div>' +
-      '<div style="margin-top:14px;"><button type="button" class="btn btn-sm" onclick="v10CopyRefLink()">🎁 Sao Chép Link Mời Bạn Bè Cùng Học (+50 XP)</button></div>';
-
-    const botLink = document.getElementById("v10ChatTgBotLink");
-    if (botLink && cfg.botUrl) botLink.href = String(cfg.botUrl).replace(/\{\{DAY\}\}/g, "1");
+      '<div style="margin-top:10px;"><button type="button" class="v10-copy-ref" onclick="v10CopyRefLink()">Sao Chép Link Mời Bạn Bè Cùng Học (+50 XP)</button></div>';
   }
 
   // 8. Chatbot Trợ Giảng AI & Telegram tích hợp ngay trên WebApp
@@ -3751,7 +4071,7 @@
   </script>
 
   <!-- ======================================================================= -->
-  <!-- v15.3 MODALS: TRA TỪ ĐIỂN NHANH & CÀI ĐẶT HỌC TẬP                      -->
+  <!-- v15.9 MODALS: TRA TỪ ĐIỂN NHANH & CÀI ĐẶT HỌC TẬP                      -->
   <!-- ======================================================================= -->
   <div id="v13QuickDictModal" class="v13-modal-backdrop hidden" onclick="if(event.target===this)v13CloseModals()">
     <div class="v13-modal-box">
@@ -3767,7 +4087,7 @@
   <div id="v13SettingsModal" class="v13-modal-backdrop hidden" onclick="if(event.target===this)v13CloseModals()">
     <div class="v13-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="margin:0;">⚙️ Cài Đặt Giao Diện &amp; Học Tập (v15.3)</h3>
+        <h3 style="margin:0;">⚙️ Cài Đặt Giao Diện &amp; Học Tập (v15.9)</h3>
         <button type="button" class="v13-qbtn" onclick="v13CloseModals()">✕ Đóng</button>
       </div>
       <div style="display:grid;gap:14px;text-align:left;">
@@ -3813,7 +4133,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- v15.3 TAIWANDIARY PRO ENGINE                                            -->
+  <!-- v15.9 TAIWANDIARY PRO ENGINE                                            -->
   <!-- ======================================================================= -->
   <script>
   (function () {
@@ -4656,34 +4976,57 @@
     };
 
     // Hanzi Writing Canvas
-    function v13RenderWriteChips() {
+    window.v13RenderWriteChips = function () {
       const mount = document.getElementById("v13WriteCharChips");
       if (!mount) return;
-      const samples = ["愛", "好", "謝", "學", "中", "臺", "茶", "請", "問", "家"];
-      mount.innerHTML = samples.map(function (ch) {
+      const conv = (typeof window.v14Convert === "function") ? window.v14Convert : function (s) { return s; };
+      const pool = [];
+      if (typeof currentLesson !== "undefined" && currentLesson) {
+        const src = String(currentLesson.vocab || currentLesson.pattern || currentLesson.title || "");
+        const ms = src.match(/[\u4e00-\u9fff]/g) || [];
+        ms.forEach(function (c) {
+          const cc = conv(c);
+          if (pool.indexOf(cc) === -1 && pool.length < 10) pool.push(cc);
+        });
+      }
+      ["爱", "好", "谢", "学", "中", "台", "茶", "请", "问", "家"].forEach(function (c) {
+        const cc = conv(c);
+        if (pool.indexOf(cc) === -1 && pool.length < 12) pool.push(cc);
+      });
+      mount.innerHTML = pool.map(function (ch) {
         return '<button type="button" class="v13-qbtn v13-hanzi" style="font-size:17px;padding:4px 11px;" onclick="v13SetWriteChar(\'' + ch + '\')">' + ch + '</button>';
       }).join("");
-    }
+    };
+    const v13RenderWriteChips = window.v13RenderWriteChips;
 
     window.v13SetWriteChar = function (ch) {
-      const c = String(ch || "").trim().charAt(0) || "愛";
+      const conv = (typeof window.v14Convert === "function") ? window.v14Convert : function (s) { return s; };
+      const raw = String(ch || "").trim().charAt(0) || "爱";
+      const c = conv(raw);
+      const isTc = (typeof window.v14GetScript === "function") && window.v14GetScript() === "tc";
       const inp = document.getElementById("v13WriteCharInput");
       const g = document.getElementById("v13CanvasGuide");
       if (inp && inp.value !== c) inp.value = c;
-      if (g) g.textContent = c;
+      if (g) {
+        g.textContent = c;
+        g.style.fontFamily = isTc
+          ? "'DFKai-SB','BiauKai','Noto Serif TC','KaiTi',serif"
+          : "'KaiTi','STKaiti','Noto Serif SC',serif";
+      }
       v13ClearCanvas();
     };
 
     window.v13OpenWriteWith = function (word) {
       switchTab("dict", document.getElementById("tabBtnDict"));
       v13SwitchDictSub("write");
+      v13RenderWriteChips();
       v13SetWriteChar(word);
     };
 
     window.v13PracticeWriteCurrentLesson = function () {
-      let ch = "學";
+      let ch = "学";
       if (typeof currentLesson !== "undefined" && currentLesson) {
-        const m = String(currentLesson.tuVung || currentLesson.tieuDe || "").match(/[\u4e00-\u9fff]/);
+        const m = String(currentLesson.vocab || currentLesson.pattern || currentLesson.title || "").match(/[\u4e00-\u9fff]/);
         if (m) ch = m[0];
       }
       v13OpenWriteWith(ch);
@@ -5002,7 +5345,7 @@
 
 
   <!-- ======================================================================= -->
-  <!-- v15.3 ENGINE: LIVE 簡↔繁 CONVERTER · VI/EN/ZH I18N · REVERSE LEARNING   -->
+  <!-- v15.9 ENGINE: LIVE 簡↔繁 CONVERTER · VI/EN/ZH I18N · REVERSE LEARNING   -->
   <!-- ======================================================================= -->
   <script>
   (function () {
@@ -5111,6 +5454,7 @@
       });
     }
 
+    window.v14GetScript = function () { return curScript; };
     window.v14SetScript = function (mode, silent) {
       curScript = (mode === "tc") ? "tc" : "sc";
       try { localStorage.setItem(SCRIPT_KEY, curScript); } catch (e) {}
@@ -5128,8 +5472,25 @@
 
       // Re-render current lesson in chosen script without touching source JSON
       if (rawOriginalLesson && typeof window.renderLesson === "function") {
+        const prevHwChar = (typeof hwCurrentChar !== "undefined" && hwCurrentChar) ? hwCurrentChar : "";
         window.renderLesson(rawOriginalLesson);
+        if (prevHwChar && typeof hwChars !== "undefined" && Array.isArray(hwChars)) {
+          const convPrev = window.v14Convert(prevHwChar);
+          if (hwChars.indexOf(convPrev) !== -1) {
+            hwCurrentChar = convPrev;
+            if (typeof renderHwPills === "function") renderHwPills();
+            if (typeof drawHwCanvas === "function") drawHwCanvas();
+          }
+        }
       }
+      // v15.9: Đồng bộ tức thì Canvas Tập Viết Pro Studio (tab-dict) theo Giản/Phồn
+      if (typeof window.v13RenderWriteChips === "function") window.v13RenderWriteChips();
+      const v13Inp = document.getElementById("v13WriteCharInput");
+      if (v13Inp && typeof window.v13SetWriteChar === "function") {
+        window.v13SetWriteChar(window.v14Convert(v13Inp.value || "爱"));
+      }
+      // v15.9: Đồng bộ tức thì Học Ngược (tab-reverse) giữ nguyên vị trí thẻ/câu hỏi hiện tại
+      if (typeof v14RefreshReverseScriptOnly === "function") v14RefreshReverseScriptOnly();
       convertProTabsDom();
       v14UpdateReverseScriptBadge();
       if (!silent && typeof showToast === "function") {
@@ -5339,6 +5700,21 @@
       if (tab && !tab.classList.contains("hidden")) v14InitReverseTab();
     }
 
+    function v14RefreshReverseScriptOnly() {
+      const ls = rawOriginalLesson || (typeof currentLesson !== "undefined" ? currentLesson : null);
+      const badge = document.getElementById("v14RevLessonBadge");
+      if (badge) {
+        badge.textContent = ls ? ("📚 Đang đồng bộ Bài Ngày " + (ls.stt || 1) + ": " + window.v14Convert(ls.title || "")) : "📚 Chưa mở bài học nào";
+      }
+      v14UpdateReverseScriptBadge();
+      revQuizItems = extractReverseItems(ls);
+      if (revCardIdx >= revQuizItems.length) revCardIdx = 0;
+      if (revQuizIdx >= revQuizItems.length) revQuizIdx = 0;
+      v14RenderRevCard();
+      v14RenderRevQuiz();
+      v14RenderRevDialogue();
+    }
+
     window.v14RevPrevDay = function () {
       if (typeof goPrevLesson === "function") { goPrevLesson(); setTimeout(v14InitReverseTab, 250); }
     };
@@ -5493,6 +5869,650 @@
       v14SetScript(curScript, true);
       v14SetUiLang(curUiLang, true);
     });
+  })();
+  </script>
+
+
+<script>
+// =========================================================================
+// v15.9: BỘ BẢO VỆ HIỂN THỊ NỘI DUNG — TỰ ẨN TÍNH NĂNG CHƯA CÓ DỮ LIỆU DRIVE/SHEET
+// =========================================================================
+function v154ApplyContentVisibilityGuard(caps, links) {
+  const c = caps || window.__V154_CAPS || null;
+  const lk = links || window.__V96_COMMUNITY || {};
+  const hasBackendUrl = (typeof APPS_SCRIPT_URL === "string") && !!APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes("DAN_LINK_WEB_APP");
+
+  // 1. Ẩn Trợ Giảng AI nổi nếu chưa cấu hình GEMINI_API_KEY trong Google Sheet
+  const chatFab = document.getElementById("v10ChatFab");
+  const chatPanel = document.getElementById("v10ChatPanel");
+  if (c && c.hasGeminiAI === false) {
+    if (chatFab) chatFab.style.display = "none";
+    if (chatPanel) chatPanel.classList.add("hidden");
+  } else if (chatFab && hasBackendUrl) {
+    chatFab.style.display = "";
+  }
+
+  // 2. Ẩn tab Cộng Đồng & Bảng Xếp Hạng nếu chưa gắn backend Apps Script
+  const tabComm = document.getElementById("tabBtnCommunity");
+  const tabLb = document.getElementById("tabBtnLeaderboard");
+  if (!hasBackendUrl || (c && c.hasBackend === false)) {
+    if (tabComm) tabComm.style.display = "none";
+    if (tabLb) tabLb.style.display = "none";
+  } else {
+    if (tabComm) tabComm.style.display = "";
+    if (tabLb) tabLb.style.display = "";
+  }
+
+  // 3. Ẩn nút Kênh YouTube trên thanh trên cùng nếu chưa có link kênh hợp lệ
+  const topCh = document.getElementById("topChannelLink");
+  const chLink = document.getElementById("lessonChannelLink");
+  const ytOk = !(c && c.socialFlags && c.socialFlags.youtube === false);
+  if (topCh) topCh.style.display = ytOk ? "" : "none";
+  if (chLink) chLink.style.display = ytOk ? "" : "none";
+
+  // 4. Cập nhật lại lưới Hệ Sinh Thái Cộng Đồng (chỉ hiện kênh đã điền link thật)
+  if (typeof renderV10BrandShowcase === "function") {
+    try { renderV10BrandShowcase(lk); } catch (e) {}
+  }
+
+  // 5. Ẩn khung Video bài học nếu bài hiện tại chưa có video YouTube thật
+  try { v154SyncLessonVideoVisibility(); } catch (e) {}
+}
+
+function v154SyncLessonVideoVisibility() {
+  const wrap = document.getElementById("lessonVideoWrap");
+  const iframeWrap = document.getElementById("ytIframeWrap");
+  const iframe = document.getElementById("ytIframe");
+  const vidLink = document.getElementById("lessonVideoLink");
+  if (!wrap) return;
+  const hasIframeSrc = iframe && String(iframe.getAttribute("src") || "").indexOf("youtube.com/embed/") !== -1;
+  const hasVidHref = vidLink && !vidLink.classList.contains("hidden") && /^https?:\/\//i.test(String(vidLink.getAttribute("href") || ""));
+  if (!hasIframeSrc && !hasVidHref) {
+    wrap.style.display = "none";
+  } else {
+    wrap.style.display = "";
+    if (iframeWrap && hasIframeSrc) iframeWrap.classList.remove("hidden");
+  }
+}
+
+// Bọc renderLesson để mỗi khi chuyển bài tự động ẩn khung video nếu ngày đó chưa có video YouTube
+(function() {
+  if (typeof window.renderLesson === "function" && !window.__V154_WRAPPED_RENDER_LESSON) {
+    window.__V154_WRAPPED_RENDER_LESSON = true;
+    const origRender = window.renderLesson;
+    window.renderLesson = function() {
+      const res = origRender.apply(this, arguments);
+      setTimeout(v154SyncLessonVideoVisibility, 30);
+      return res;
+    };
+  }
+  document.addEventListener("DOMContentLoaded", function() {
+    setTimeout(function() {
+      v154ApplyContentVisibilityGuard(window.__V154_CAPS, window.__V96_COMMUNITY);
+    }, 150);
+  });
+})();
+</script>
+
+<!-- v15.9: POPUP VIDEO HƯỚNG DẪN NGƯỜI MỚI & THƯ VIỆN VIDEO HƯỚNG DẪN 3D -->
+<style id="v157GuidePopupCss">
+.v157-guide-backdrop {
+  position: fixed; inset: 0; z-index: 99990;
+  background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center; padding: 14px;
+}
+.v157-guide-backdrop.hidden { display: none !important; }
+.v157-guide-modal {
+  width: 100%; max-width: 780px; background: #FFFFFF; border-radius: 22px;
+  border: 2px solid #DC2626; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.45);
+  animation: v157PopIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.v13-dark .v157-guide-modal { background: #0F172A; color: #F1F5F9; border-color: #EF4444; }
+@keyframes v157PopIn { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.v157-guide-head {
+  background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+  color: #FFFFFF; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.v157-guide-body { padding: 16px 18px 18px; }
+.v157-guide-video-box {
+  position: relative; width: 100%; padding-bottom: 56.25%; border-radius: 14px;
+  overflow: hidden; background: #020617; border: 2px solid #CBD5E1;
+}
+.v157-guide-video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.v157-guide-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; justify-content: center; }
+.v157-ctx-guide-wrap { display: inline-flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 10px; }
+.v157-ctx-guide-wrap.hidden { display: none !important; }
+</style>
+
+<div id="v157GuideBackdrop" class="v157-guide-backdrop hidden" onclick="if(event.target===this) v157CloseGuideModal()">
+  <div class="v157-guide-modal" role="dialog" aria-modal="true" aria-label="Video Hướng Dẫn Sử Dụng">
+    <div class="v157-guide-head">
+      <div>
+        <div id="v157GuideBadge" style="font-size:11px;font-weight:800;letter-spacing:0.6px;opacity:0.92;text-transform:uppercase;">VIDEO HƯỚNG DẪN TƯƠNG TÁC · v15.9</div>
+        <div id="v157GuideTitle" style="font-size:16.5px;font-weight:900;margin-top:2px;">Hướng Dẫn Sử Dụng Hệ Thống</div>
+      </div>
+      <button type="button" class="v13-qbtn" onclick="v157CloseGuideModal()" style="padding:5px 12px;font-weight:900;">✕</button>
+    </div>
+    <div class="v157-guide-body">
+      <div class="v157-guide-video-box">
+        <iframe id="v157GuideIframe" src="" title="Video hướng dẫn" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div id="v157GuidePills" class="v157-guide-pills"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;">
+        <a id="v157GuideYtLink" href="#" target="_blank" rel="noopener" class="btn btn-ocean btn-sm">▶ Mở Trên YouTube</a>
+        <button type="button" class="btn btn-sm" onclick="v157CloseGuideModal()">✓ Đóng &amp; Bắt Đầu Học Ngay</button>
+      </div>
+      <div style="text-align:center;font-size:12px;color:#64748B;margin-top:8px;">Popup này chỉ tự hiển thị ở lần truy cập đầu tiên. Bạn có thể bấm nút <strong>Hướng Dẫn</strong> bất cứ lúc nào để xem lại.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// v15.9: TỰ ĐỘNG NHẬN DIỆN VIDEO HƯỚNG DẪN YOUTUBE (HD01..HD06) + POPUP LẦN ĐẦU
+// =========================================================================
+(function () {
+  const DISMISS_KEY = "v157_welcome_guide_dismissed";
+  const GUIDE_LABELS = {
+    welcome:      { short: "🎬 HD Người Mới",       full: "Hướng Dẫn Tổng Quan Cho Người Mới" },
+    learn:        { short: "🎬 HD Bài Học & Giản/Phồn", full: "Hướng Dẫn Bài Học & Chuyển Giản/Phồn" },
+    write_speak:  { short: "🎬 HD Tập Viết & Luyện Nói", full: "Hướng Dẫn Tập Viết Ô Mễ & Luyện Nói AI" },
+    reverse_fsrs: { short: "🎬 HD Học Ngược & FSRS", full: "Hướng Dẫn Học Ngược & Flashcard FSRS" },
+    pro_tools:    { short: "🎬 HD Từ Điển & Thi Thử", full: "Hướng Dẫn Từ Điển, Shadowing & Thi Thử" },
+    tips:         { short: "💡 Mẹo Học Nhớ Lâu",    full: "5 Mẹo Tự Học Nhớ Lâu Gấp 3 Lần" }
+  };
+  let guideMap = {};
+  let activeGuideKey = "";
+  let autoPopupChecked = false;
+
+  function mergeGuides(obj) {
+    if (!obj || typeof obj !== "object") return;
+    Object.keys(obj).forEach(function (k) {
+      const it = obj[k];
+      if (it && it.id && /^[A-Za-z0-9_-]{11}$/.test(String(it.id))) {
+        guideMap[k] = {
+          code: it.code || k.toUpperCase(),
+          id: String(it.id),
+          url: it.url || ("https://www.youtube.com/watch?v=" + it.id),
+          title: it.title || (GUIDE_LABELS[k] ? GUIDE_LABELS[k].full : "Video Hướng Dẫn")
+        };
+      }
+    });
+    syncGuideButtonsVisibility();
+    maybeAutoOpenWelcomePopup();
+  }
+
+  function ensureHeaderGuideBtn() {
+    let btn = document.getElementById("v157HeaderGuideBtn");
+    if (!btn) {
+      const topBar = document.querySelector(".top-actions, .v13-topbar-tools, .topbar, header");
+      if (topBar) {
+        btn = document.createElement("button");
+        btn.id = "v157HeaderGuideBtn";
+        btn.type = "button";
+        btn.className = "v13-qbtn hidden";
+        btn.textContent = "🎬 Hướng Dẫn";
+        btn.onclick = function () { window.v157OpenGuideModal("welcome"); };
+        topBar.appendChild(btn);
+      }
+    }
+    return btn;
+  }
+
+  function ensureContextBtn(containerId, btnId, guideKey, labelText) {
+    const host = document.getElementById(containerId);
+    if (!host) return null;
+    let btn = document.getElementById(btnId);
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = btnId;
+      btn.type = "button";
+      btn.className = "v13-qbtn hidden";
+      btn.style.marginBottom = "8px";
+      btn.style.marginRight = "6px";
+      btn.textContent = labelText;
+      btn.onclick = function () { window.v157OpenGuideModal(guideKey); };
+      host.insertBefore(btn, host.firstChild);
+    }
+    return btn;
+  }
+
+  function syncGuideButtonsVisibility() {
+    const keys = Object.keys(guideMap);
+    const hasAny = keys.length > 0;
+    const hdrBtn = ensureHeaderGuideBtn();
+    if (hdrBtn) hdrBtn.classList.toggle("hidden", !hasAny);
+
+    // Chỉ hiển thị nút hướng dẫn tại đúng tính năng NẾU video tương ứng đã có trên YouTube
+    const ctxSpecs = [
+      ["tab-learn",   "v157CtxLearn",   "learn",        GUIDE_LABELS.learn.short],
+      ["tab-learn",   "v157CtxTips",    "tips",         GUIDE_LABELS.tips.short],
+      ["pane-write",  "v157CtxWrite",   "write_speak",  GUIDE_LABELS.write_speak.short],
+      ["pane-speak",  "v157CtxSpeak",   "write_speak",  GUIDE_LABELS.write_speak.short],
+      ["tab-reverse", "v157CtxReverse", "reverse_fsrs", GUIDE_LABELS.reverse_fsrs.short],
+      ["tab-fsrs",    "v157CtxFsrs",    "reverse_fsrs", GUIDE_LABELS.reverse_fsrs.short],
+      ["tab-dict",    "v157CtxDict",    "pro_tools",    GUIDE_LABELS.pro_tools.short],
+      ["tab-tocfl",   "v157CtxTocfl",   "pro_tools",    GUIDE_LABELS.pro_tools.short]
+    ];
+    ctxSpecs.forEach(function (sp) {
+      const b = ensureContextBtn(sp[0], sp[1], sp[2], sp[3]);
+      if (b) b.classList.toggle("hidden", !guideMap[sp[2]]);
+    });
+  }
+
+  function renderModalPills() {
+    const wrap = document.getElementById("v157GuidePills");
+    if (!wrap) return;
+    const order = ["welcome", "learn", "write_speak", "reverse_fsrs", "pro_tools", "tips"];
+    const avail = order.filter(function (k) { return !!guideMap[k]; });
+    wrap.innerHTML = avail.map(function (k) {
+      const lb = GUIDE_LABELS[k] ? GUIDE_LABELS[k].short : k;
+      const act = (k === activeGuideKey) ? " active" : "";
+      return '<button type="button" class="tab-btn' + act + '" style="font-size:12.5px;padding:7px 12px;" onclick="v157OpenGuideModal(\'' + k + '\')">' + lb + '</button>';
+    }).join("");
+  }
+
+  window.v157OpenGuideModal = function (preferredKey) {
+    const keys = Object.keys(guideMap);
+    if (!keys.length) return;
+    const key = (preferredKey && guideMap[preferredKey]) ? preferredKey : (guideMap.welcome ? "welcome" : keys[0]);
+    const g = guideMap[key];
+    activeGuideKey = key;
+    const bd = document.getElementById("v157GuideBackdrop");
+    const ifr = document.getElementById("v157GuideIframe");
+    const ttl = document.getElementById("v157GuideTitle");
+    const bdg = document.getElementById("v157GuideBadge");
+    const ytl = document.getElementById("v157GuideYtLink");
+    if (bdg) bdg.textContent = "VIDEO HƯỚNG DẪN (" + g.code + ") · v15.9";
+    if (ttl) ttl.textContent = g.title;
+    if (ytl) ytl.href = g.url;
+    if (ifr) ifr.src = "https://www.youtube.com/embed/" + g.id + "?rel=0";
+    renderModalPills();
+    if (bd) bd.classList.remove("hidden");
+  };
+
+  window.v157CloseGuideModal = function () {
+    const bd = document.getElementById("v157GuideBackdrop");
+    const ifr = document.getElementById("v157GuideIframe");
+    if (bd) bd.classList.add("hidden");
+    if (ifr) ifr.src = "";
+    try { localStorage.setItem(DISMISS_KEY, "1"); } catch (e) {}
+  };
+
+  function maybeAutoOpenWelcomePopup() {
+    if (autoPopupChecked) return;
+    const keys = Object.keys(guideMap);
+    if (!keys.length) return;
+    autoPopupChecked = true;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(DISMISS_KEY) === "1"; } catch (e) {}
+    if (!dismissed) {
+      setTimeout(function () {
+        window.v157OpenGuideModal(guideMap.welcome ? "welcome" : keys[0]);
+      }, 650);
+    }
+  }
+
+  window.v157RegisterGuideVideos = mergeGuides;
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const bd = document.getElementById("v157GuideBackdrop");
+      if (bd && !bd.classList.contains("hidden")) window.v157CloseGuideModal();
+    }
+  });
+
+  // Đọc ngay danh sách guides từ data/videos.json trên GitHub Pages (0ms)
+  document.addEventListener("DOMContentLoaded", function () {
+    fetch("data/videos.json?v=" + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.guides) mergeGuides(d.guides); })
+      .catch(function () {});
+  });
+})();
+</script>
+
+  <!-- v15.9: PHÒNG THI THỬ CHUẨN QUỐC TẾ 6 CẤP ĐỘ (120 CÂU HSK 1-6 / TOCFL A1-C2) -->
+  <script id="v158MockExamEngine">
+  (function () {
+    "use strict";
+    const V158_EXAMS_PAYLOAD = {"title":"Bộ 6 Đề Thi Thử Năng Lực Tiếng Trung Chuẩn Quốc Tế (HSK 1–6 / HSK 3.0 & TOCFL A1–C2)","total_levels":6,"total_questions":120,"exams":[{"level":1,"code":"LEVEL_1","title":"Đề Thi Thử Cấp Độ 1 — Sơ Cấp 1","short_label":"Cấp 1 · HSK 1 / A1","standards":"HSK 1 (HSK 3.0 Cấp 1) · TOCFL Band A1 (Nhập Môn) · CEFR A1","vocab_target":"300 – 500 từ vựng cốt lõi","duration_min":15,"pass_pct":60,"hsk_max":200,"tocfl_band":"Band A · Nhập Môn (L1)","cefr":"A1","description":"Đánh giá năng lực giao tiếp cơ bản hằng ngày: chào hỏi, giới thiệu bản thân, thời gian, gia đình, mua sắm đơn giản và cấu trúc câu nền tảng.","questions":[{"id":"L1-Q01","section":"Nghe Hiểu","sec_key":"listening","tts":"你好！我叫林明，我是越南人。请问你叫什么名字？","transcript":"Nǐ hǎo! Wǒ jiào Lín Míng, wǒ shì Yuènán rén. Qǐngwèn nǐ jiào shénme míngzi?","prompt":"Nghe đoạn giới thiệu và chọn thông tin đúng về người nói:","options":["A. Người nói tên Lâm Minh, là người Việt Nam","B. Người nói tên Lâm Minh, là người Trung Quốc","C. Người nói là giáo viên tiếng Anh","D. Người nói đang hỏi đường đến trường"],"answer":0,"explain":"Người nói giới thiệu rõ: 「我叫林明，我是越南人」(Tôi tên là Lâm Minh, tôi là người Việt Nam)."},{"id":"L1-Q02","section":"Nghe Hiểu","sec_key":"listening","tts":"现在是上午九点半，我们十点上课。","transcript":"Xiànzài shì shàngwǔ jiǔ diǎn bàn, wǒmen shí diǎn shàngkè.","prompt":"Mấy giờ họ bắt đầu vào lớp học?","options":["A. 8 giờ 30 sáng","B. 9 giờ 30 sáng","C. 10 giờ sáng","D. 10 giờ 30 sáng"],"answer":2,"explain":"「现在是上午九点半」 là hiện tại 9:30 sáng, còn 「我们十点上课」 nghĩa là 10 giờ vào lớp."},{"id":"L1-Q03","section":"Nghe Hiểu","sec_key":"listening","tts":"请问，这个苹果多少钱一斤？—— 五块钱一斤。","transcript":"Qǐngwèn, zhège píngguǒ duōshao qián yì jīn? — Wǔ kuài qián yì jīn.","prompt":"Một cân (500g) táo có giá bao nhiêu?","options":["A. 3 tệ (三块)","B. 4 tệ (四块)","C. 5 tệ (五块)","D. 10 tệ (十块)"],"answer":2,"explain":"Người bán trả lời 「五块钱一斤」(5 tệ một cân Trung Quốc = 500g)."},{"id":"L1-Q04","section":"Nghe Hiểu","sec_key":"listening","tts":"我家有四口人：爸爸、妈妈、姐姐和我。","transcript":"Wǒ jiā yǒu sì kǒu rén: bàba, māma, jiějie hé wǒ.","prompt":"Gia đình người nói có mấy người?","options":["A. 3 người","B. 4 người","C. 5 người","D. 6 người"],"answer":1,"explain":"「四口人」(bốn người): bố (爸爸), mẹ (妈妈), chị gái (姐姐) và tôi (我)."},{"id":"L1-Q05","section":"Nghe Hiểu","sec_key":"listening","tts":"今天天气很好，不冷也不热，我们去公园散步吧！","transcript":"Jīntiān tiānqì hěn hǎo, bù lěng yě bú rè, wǒmen qù gōngyuán sànbù ba!","prompt":"Họ dự định đi đâu hôm nay?","options":["A. Đi bệnh viện (去医院)","B. Đi siêu thị (去超市)","C. Đi công viên dạo bộ (去公园散步)","D. Ở nhà xem tivi (在家看电视)"],"answer":2,"explain":"「去公园散步吧」 nghĩa là đi công viên đi dạo nhé! Thời tiết hôm nay không lạnh cũng không nóng (不冷也不热)."},{"id":"L1-Q06","section":"Nghe Hiểu","sec_key":"listening","tts":"请问，你想喝茶还是喝咖啡？—— 我想喝一杯热茶，谢谢。","transcript":"Qǐngwèn, nǐ xiǎng hē chá háishi hē kāfēi? — Wǒ xiǎng hē yì bēi rè chá, xièxie.","prompt":"Người trả lời muốn uống đồ uống nào?","options":["A. Một ly trà nóng","B. Một ly cà phê đá","C. Một ly nước lọc","D. Một ly sữa nóng"],"answer":0,"explain":"「一杯热茶」 nghĩa là một cốc trà nóng (热 = nóng, 茶 = trà)."},{"id":"L1-Q07","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn lượng từ đúng điền vào chỗ trống: 我有三___中文书。","options":["A. 个 (gè)","B. 本 (běn)","C. 杯 (bēi)","D. 口 (kǒu)"],"answer":1,"explain":"Lượng từ chuẩn dùng cho sách vở (书) là 「本」(běn): 三本中文书 (3 quyển sách tiếng Trung)."},{"id":"L1-Q08","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ đúng điền vào chỗ trống: 他___医院工作，是一名医生。","options":["A. 在 (zài)","B. 是 (shì)","C. 有 (yǒu)","D. 去 (qù)"],"answer":0,"explain":"Cấu trúc 「在 + địa điểm + động từ」 diễn tả làm việc ở đâu: 他在医院工作 (Anh ấy làm việc tại bệnh viện)."},{"id":"L1-Q09","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn đại từ nghi vấn phù hợp: 你今年___岁了？","options":["A. 什么 (shénme)","B. 哪儿 (nǎr)","C. 多大 (duō dà)","D. 几 (jǐ)"],"answer":3,"explain":"Trước chữ 「岁」(tuổi), dùng 「几岁」(hỏi tuổi trẻ em/người trẻ) hoặc 「多大」 nhưng 「多大」 KHÔNG đi kèm 「岁」 ở câu hỏi chuẩn thông dụng bằng 「几岁」."},{"id":"L1-Q10","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Sắp xếp thành câu đúng ngữ pháp: (1) 明天 (2) 我 (3) 去北京 (4) 坐飞机","options":["A. 我坐飞机明天去北京。","B. 我明天坐飞机去北京。","C. 明天去北京我坐飞机。","D. 我去北京明天坐飞机。"],"answer":1,"explain":"Trật tự chuẩn tiếng Trung: Chủ ngữ + Thời gian + Phương tiện/Cách thức + Động từ + Địa điểm → 我明天坐飞机去北京。"},{"id":"L1-Q11","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Câu phủ định nào sau đây là ĐÚNG về ngữ pháp?","options":["A. 我不有中文词典。","B. 我没有中文词典。","C. 我没是学生。","D. 他不去了昨天。"],"answer":1,"explain":"Động từ 「有」(có) bắt buộc phải phủ định bằng 「没」(没有), tuyệt đối không dùng 「不有」."},{"id":"L1-Q12","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ phù hợp điền vào chỗ trống: 我很喜欢吃中国菜，你___？","options":["A. 吗 (ma)","B. 呢 (ne)","C. 了 (le)","D. 的 (de)"],"answer":1,"explain":"Trợ từ 「呢」 đặt sau danh từ/đại từ (你呢？) dùng để hỏi ngược lại: 'Còn bạn thì sao?'."},{"id":"L1-Q13","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ đúng nghĩa với 'biết (do học được kỹ năng)': 她___说汉语，也会写汉字。","options":["A. 会 (huì)","B. 想 (xiǎng)","C. 要 (yào)","D. 爱 (ài)"],"answer":0,"explain":"Động từ năng nguyện 「会」 diễn tả kỹ năng học được (biết nói tiếng Hán, biết viết chữ Hán)."},{"id":"L1-Q14","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn câu hỏi ngày tháng đúng chuẩn:","options":["A. 今天是几月几号？","B. 今天是多少月多少号？","C. 今天是什么月什么号？","D. 今天是哪月哪号？"],"answer":0,"explain":"Cách hỏi ngày tháng chuẩn trong tiếng Trung là 「今天是几月几号？」(Hôm nay là ngày mấy tháng mấy?)."},{"id":"L1-Q15","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn ngắn: 「星期天上午，大卫和朋友一起去饭馆吃午饭。他们点了米饭、鱼和青菜。」 — Đại Vệ đi ăn cùng ai?","options":["A. Đi một mình","B. Đi cùng bạn bè (朋友)","C. Đi cùng thầy giáo (老师)","D. Đi cùng em trai (弟弟)"],"answer":1,"explain":"Trong câu ghi rõ 「大卫和朋友一起去饭馆」(Đại Vệ cùng bạn đi nhà hàng)."},{"id":"L1-Q16","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc câu: 「我的手机在桌子上，书包在椅子下面。」 — Cái cặp sách (书包) đang ở đâu?","options":["A. Ở trên bàn","B. Ở dưới bàn","C. Ở trên ghế","D. Ở dưới ghế (椅子下面)"],"answer":3,"explain":"「书包在椅子下面」 nghĩa là cặp sách ở phía dưới chiếc ghế (下面 = phía dưới)."},{"id":"L1-Q17","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc thông báo: 「图书馆开放时间：星期一至星期六 08:00–20:00，星期日休息。」 — Thứ mấy thư viện ĐÓNG CỬA nghỉ?","options":["A. Thứ Hai (星期一)","B. Thứ Sáu (星期六)","C. Chủ Nhật (星期日)","D. Mở cửa tất cả các ngày"],"answer":2,"explain":"「星期日休息」 nghĩa là Chủ Nhật nghỉ (không mở cửa)."},{"id":"L1-Q18","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc câu: 「张老师教我们汉语，她人很好，大家都喜欢她。」 — Cô Trương dạy môn gì?","options":["A. Tiếng Anh","B. Tiếng Hán (汉语)","C. Toán học","D. Âm nhạc"],"answer":1,"explain":"「张老师教我们汉语」 nghĩa là cô Trương dạy chúng tôi tiếng Hán."},{"id":"L1-Q19","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn hội thoại: A:「请问，火车站怎么走？」 B:「一直往前走五分钟就到了。」 — Đi bộ đến ga tàu hỏa mất bao lâu?","options":["A. 5 phút (五分钟)","B. 15 phút","C. 30 phút","D. 1 tiếng"],"answer":0,"explain":"「一直往前走五分钟就到了」: đi thẳng về phía trước 5 phút là tới."},{"id":"L1-Q20","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn ngắn: 「小美每天早上六点起床，七点吃早饭，八点去公司上班。」 — Tiểu Mỹ ăn sáng lúc mấy giờ?","options":["A. 6 giờ sáng","B. 7 giờ sáng (七点)","C. 8 giờ sáng","D. 9 giờ sáng"],"answer":1,"explain":"6 giờ thức dậy (起床), 7 giờ ăn sáng (吃早饭), 8 giờ đi làm ở công ty (上班)."}]},{"level":2,"code":"LEVEL_2","title":"Đề Thi Thử Cấp Độ 2 — Sơ Cấp 2","short_label":"Cấp 2 · HSK 2 / A2","standards":"HSK 2 (HSK 3.0 Cấp 2) · TOCFL Band A2 (Cơ Bản) · CEFR A2","vocab_target":"800 – 1.200 từ vựng","duration_min":20,"pass_pct":60,"hsk_max":200,"tocfl_band":"Band A · Cơ Bản (L2)","cefr":"A2","description":"Đánh giá khả năng trao đổi trôi chảy các tình huống quen thuộc: du lịch, mua sắm, so sánh, trải nghiệm quá khứ (过), trạng thái tiếp diễn (着) và câu ghép cơ bản.","questions":[{"id":"L2-Q01","section":"Nghe Hiểu","sec_key":"listening","tts":"这件红衣服比那件黑衣服便宜五十块钱，而且也很好看。","transcript":"Zhè jiàn hóng yīfu bǐ nà jiàn hēi yīfu piányi wǔshí kuài qián, érqiě yě hěn hǎokàn.","prompt":"So với chiếc áo đen, chiếc áo đỏ như thế nào?","options":["A. Đắt hơn 50 tệ","B. Rẻ hơn 50 tệ và cũng rất đẹp","C. Cùng giá nhưng lớn hơn","D. Không đẹp bằng áo đen"],"answer":1,"explain":"「比那件黑衣服便宜五十块钱，而且也很好看」: rẻ hơn áo đen 50 tệ, hơn nữa cũng rất đẹp."},{"id":"L2-Q02","section":"Nghe Hiểu","sec_key":"listening","tts":"你去过台北吗？—— 去过两次，那里的夜市小吃非常有名。","transcript":"Nǐ qùguo Táiběi ma? — Qùguo liǎng cì, nàli de yèshì xiǎochī fēicháng yǒumíng.","prompt":"Người trả lời đã từng đến Đài Bắc mấy lần?","options":["A. Chưa từng đi","B. 1 lần","C. 2 lần (两次)","D. 3 lần"],"answer":2,"explain":"「去过两次」 nghĩa là đã từng đi 2 lần (过 diễn tả trải nghiệm trong quá khứ)."},{"id":"L2-Q03","section":"Nghe Hiểu","sec_key":"listening","tts":"因为今天下大雨，所以我们决定取消爬山活动，改去博物馆。","transcript":"Yīnwèi jīntiān xià dàyǔ, suǒyǐ wǒmen juédìng qǔxiāo páshān huódòng, gǎi qù bówùguǎn.","prompt":"Vì trời mưa to nên họ đổi sang đi đâu?","options":["A. Vẫn đi leo núi","B. Đi bảo tàng (博物馆)","C. Đi rạp chiếu phim","D. Ở nhà ngủ"],"answer":1,"explain":"「取消爬山活动，改去博物馆」: hủy hoạt động leo núi, đổi sang đi bảo tàng."},{"id":"L2-Q04","section":"Nghe Hiểu","sec_key":"listening","tts":"从我家到公司坐地铁只要二十分钟，比开车快得多。","transcript":"Cóng wǒ jiā dào gōngsī zuò dìtiě zhǐ yào èrshí fēnzhōng, bǐ kāichē kuài de duō.","prompt":"Đi tàu điện ngầm từ nhà đến công ty mất bao lâu?","options":["A. 10 phút","B. 20 phút (二十分钟)","C. 30 phút","D. 40 phút"],"answer":1,"explain":"「坐地铁只要二十分钟」: đi tàu điện ngầm chỉ mất 20 phút, nhanh hơn lái xe nhiều (比开车快得多)."},{"id":"L2-Q05","section":"Nghe Hiểu","sec_key":"listening","tts":"服务员，我已经等了半个小时了，我的面条怎么还没来？","transcript":"Fúwùyuán, wǒ yǐjīng děngle bàn ge xiǎoshí le, wǒ de miàntiáo zěnme hái méi lái?","prompt":"Người nói đang ở đâu và gặp vấn đề gì?","options":["A. Ở ngân hàng chờ rút tiền","B. Ở nhà hàng chờ món mì đã nửa tiếng chưa lên","C. Ở sân bay bị trễ chuyến bay","D. Ở hiệu sách tìm mua sách"],"answer":1,"explain":"Gọi 「服务员」(nhân viên phục vụ) và hỏi về 「我的面条」(món mì của tôi) sau khi chờ 「半个小时」(nửa tiếng)."},{"id":"L2-Q06","section":"Nghe Hiểu","sec_key":"listening","tts":"虽然这道题有点儿难，但是只要认真思考就能做出来。","transcript":"Suīrán zhè dào tí yǒudiǎnr nán, dànshì zhǐyào rènzhēn sīkǎo jiù néng zuò chūlái.","prompt":"Người nói khuyên điều gì khi gặp bài tập khó?","options":["A. Bỏ qua không cần làm","B. Chỉ cần suy nghĩ cẩn thận là làm được","C. Hỏi ngay đáp án của bạn","D. Đợi tuần sau mới làm"],"answer":1,"explain":"「只要认真思考就能做出来」: chỉ cần suy nghĩ nghiêm túc là có thể làm ra."},{"id":"L2-Q07","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn trợ từ động thái phù hợp: 教室的门开___，里面有很多学生。","options":["A. 过 (guo)","B. 着 (zhe)","C. 得 (de)","D. 吧 (ba)"],"answer":1,"explain":"Trợ từ 「着」 sau động từ diễn tả trạng thái đang duy trì: 门开着 (cửa đang mở)."},{"id":"L2-Q08","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn cặp liên từ đúng: ___他每天工作很忙，___他还是坚持锻炼身体。","options":["A. 因为……所以……","B. 虽然……但是……","C. 如果……就……","D. 不仅……而且……"],"answer":1,"explain":"Hai vế mang nghĩa tương phản (bận rộn ↔ vẫn kiên trì tập thể dục) nên dùng 「虽然……但是……」(Tuy... nhưng...)."},{"id":"L2-Q09","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn câu so sánh ĐÚNG ngữ pháp:","options":["A. 今天比昨天很热。","B. 今天比昨天热一点儿。","C. 今天热比昨天。","D. 今天比昨天非常热。"],"answer":1,"explain":"Trong câu chữ 「比」, tuyệt đối không dùng 「很/非常」 trước tính từ; muốn nói mức độ thì thêm 「一点儿 / 得多 / 多了」 phía sau tính từ."},{"id":"L2-Q10","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn bổ ngữ kết quả phù hợp: 对不起，我没听___你刚才说的话，请再说一遍。","options":["A. 懂 (dǒng)","B. 完 (wán)","C. 好 (hǎo)","D. 走 (zǒu)"],"answer":0,"explain":"「听懂」 nghĩa là nghe hiểu; 「没听懂」 = nghe chưa hiểu."},{"id":"L2-Q11","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Điền phó từ thích hợp: 他跑___非常快，得了第一名。","options":["A. 的 (de)","B. 地 (de)","C. 得 (de)","D. 了 (le)"],"answer":2,"explain":"Cấu trúc bổ ngữ trình độ: Động từ + 得 + (phó từ) + Tính từ → 跑得非常快 (chạy rất nhanh)."},{"id":"L2-Q12","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ đúng điền vào chỗ trống: 这本书我看___了，明天可以还给图书馆。","options":["A. 完 (wán)","B. 到 (dào)","C. 见 (jiàn)","D. 开 (kāi)"],"answer":0,"explain":"「看完」 là đọc xong (bổ ngữ kết quả 完 biểu thị hành động đã hoàn tất)."},{"id":"L2-Q13","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ phù hợp: 离火车开车还有十分钟，我们快___吧！","options":["A. 一点儿 (yìdiǎnr)","B. 有点儿 (yǒudiǎnr)","C. 非常 (fēicháng)","D. 已经 (yǐjīng)"],"answer":0,"explain":"「Tính từ + 一点儿」(快一点儿 = nhanh lên một chút) dùng trong câu cầu khiến/so sánh; 「有点儿」 đứng trước tính từ."},{"id":"L2-Q14","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn phó từ đúng cho hành động sắp lặp lại trong tương lai: 昨天的电影太好看了，下周我还想___看一次。","options":["A. 又 (yòu)","B. 再 (zài)","C. 才 (cái)","D. 就 (jiù)"],"answer":1,"explain":"「再」 dùng cho hành động lặp lại chưa xảy ra (tương lai: tuần sau muốn xem lại lần nữa); 「又」 dùng cho hành động đã lặp lại."},{"id":"L2-Q15","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn ngắn: 「小王每天早上七点出门，七点半就到公司了。今天路上堵车，他八点半才到。」 — Vì sao hôm nay Tiểu Vương đến công ty muộn?","options":["A. Vì dậy muộn","B. Vì trên đường bị tắc xe (堵车)","C. Vì quên mang điện thoại","D. Vì đi nhầm tuyến xe buýt"],"answer":1,"explain":"「今天路上堵车，他八点半才到」: hôm nay trên đường tắc xe nên 8 rưỡi anh ấy mới tới (才 nhấn mạnh muộn)."},{"id":"L2-Q16","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc thông báo: 「本商店所有夏装打八折，活动时间：6月1日至6月15日。」 — '打八折' trong tiếng Trung nghĩa là gì?","options":["A. Giảm 80%, chỉ trả 20%","B. Giảm 20%, trả 80% giá gốc","C. Mua 1 tặng 1","D. Tăng giá thêm 8%"],"answer":1,"explain":"Trong tiếng Trung, 「打八折」 nghĩa là tính 80% giá gốc (tức giảm 20%). Đây là bẫy cực kỳ phổ biến trong đề thi HSK/TOCFL!"},{"id":"L2-Q17","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「李明学了两年中文，现在不仅能看懂中文报纸，还能用中文跟朋友聊天。」 — Lý Minh đã học tiếng Trung bao lâu?","options":["A. 6 tháng","B. 1 năm","C. 2 năm (两年)","D. 5 năm"],"answer":2,"explain":"「学了两年中文」: đã học tiếng Trung 2 năm, nay đọc hiểu báo và trò chuyện được với bạn."},{"id":"L2-Q18","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc tin nhắn: 「安娜，我临时有个会议，晚饭别等我了，你先吃吧。桌上有我买的草莓。」 — Người gửi nhắn Anna làm gì?","options":["A. Chờ về rồi mới ăn tối","B. Đừng chờ, cứ ăn tối trước đi","C. Đi mua thêm dâu tây","D. Tham gia cuộc họp cùng"],"answer":1,"explain":"「晚饭别等我了，你先吃吧」: bữa tối đừng đợi anh/em nữa, bạn cứ ăn trước đi."},{"id":"L2-Q19","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn ngắn: 「很多人以为北方冬天一定比南方冷，其实北方屋子里有暖气，很舒服。」 — Ý chính của câu này là gì?","options":["A. Mùa đông miền Bắc không có tuyết","B. Trong nhà ở miền Bắc có hệ thống sưởi (暖气) nên rất dễ chịu","C. Miền Nam mùa đông nóng hơn mùa hè","D. Không ai thích mùa đông miền Bắc"],"answer":1,"explain":"「其实北方屋子里有暖气，很舒服」: thực ra trong nhà ở miền Bắc có lò sưởi nên rất thoải mái."},{"id":"L2-Q20","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc lịch trình: 「上午九点在酒店大厅集合，九点半出发去故宫，中午十二点在附近吃北京烤鸭。」 — Mấy giờ đoàn khởi hành đi Cố Cung?","options":["A. 9 giờ sáng","B. 9 giờ 30 sáng (九点半)","C. 12 giờ trưa","D. 1 giờ chiều"],"answer":1,"explain":"9:00 tập trung ở sảnh khách sạn (集合), 9:30 khởi hành đi Cố Cung (九点半出发去故宫)."}]},{"level":3,"code":"LEVEL_3","title":"Đề Thi Thử Cấp Độ 3 — Trung Cấp 1","short_label":"Cấp 3 · HSK 3 / B1","standards":"HSK 3 (HSK 3.0 Cấp 3) · TOCFL Band B1 (Tiến Cấp) · CEFR B1","vocab_target":"1.500 – 2.200 từ vựng","duration_min":25,"pass_pct":60,"hsk_max":300,"tocfl_band":"Band B · Tiến Cấp (L3)","cefr":"B1","description":"Kiểm tra năng lực xử lý tình huống học tập, công việc và đời sống độc lập: câu chữ 把, câu bị động 被, bổ ngữ xu hướng kép, cấu trúc tăng tiến và đọc hiểu đoạn văn.","questions":[{"id":"L3-Q01","section":"Nghe Hiểu","sec_key":"listening","tts":"请大家把手机调成静音，会议马上就要开始了。","transcript":"Qǐng dàjiā bǎ shǒujī tiáochéng jìngyīn, huìyì mǎshàng jiù yào kāishǐ le.","prompt":"Người nói yêu cầu mọi người làm gì trước cuộc họp?","options":["A. Tắt máy tính xách tay","B. Chuyển điện thoại sang chế độ im lặng (静音)","C. Ra ngoài gọi điện thoại","D. Nộp báo cáo bằng giấy"],"answer":1,"explain":"「把手机调成静音」 nghĩa là chỉnh điện thoại sang chế độ im lặng."},{"id":"L3-Q02","section":"Nghe Hiểu","sec_key":"listening","tts":"这段时间他每天坚持听中文播客，听力水平提高得越来越快。","transcript":"Zhè duàn shíjiān tā měitiān jiānchí tīng Zhōngwén bōkè, tīnglì shuǐpíng tígāo de yuè lái yuè kuài.","prompt":"Nhờ kiên trì nghe podcast tiếng Trung mỗi ngày, kỹ năng nào của anh ấy tiến bộ nhanh?","options":["A. Kỹ năng nghe (听力水平)","B. Kỹ năng viết chữ Hán","C. Kỹ năng dịch thuật","D. Kỹ năng nấu ăn"],"answer":0,"explain":"「听力水平提高得越来越快」: trình độ nghe hiểu nâng cao ngày càng nhanh."},{"id":"L3-Q03","section":"Nghe Hiểu","sec_key":"listening","tts":"真不好意思，我把你借给我的那把雨伞忘在出租车上了。","transcript":"Zhēn bù hǎoyìsi, wǒ bǎ nǐ jiègěi wǒ de nà bǎ yǔsǎn wàng zài chūzūchē shàng le.","prompt":"Chiếc ô đã bị để quên ở đâu?","options":["A. Ở văn phòng công ty","B. Ở quán cà phê","C. Trên xe taxi (出租车上)","D. Trên tàu điện ngầm"],"answer":2,"explain":"「忘在出租车上了」 nghĩa là để quên trên xe taxi rồi."},{"id":"L3-Q04","section":"Nghe Hiểu","sec_key":"listening","tts":"除了英语以外，她还会说中文和日语，所以很容易就找到了外企的工作。","transcript":"Chúle Yīngyǔ yǐwài, tā hái huì shuō Zhōngwén hé Rìyǔ, suǒyǐ hěn róngyì jiù zhǎodào le wàiqǐ de gōngzuò.","prompt":"Cô ấy biết nói tổng cộng bao nhiêu ngoại ngữ được nhắc đến?","options":["A. 1 ngôn ngữ","B. 2 ngôn ngữ","C. 3 ngôn ngữ (Anh, Trung, Nhật)","D. 4 ngôn ngữ"],"answer":2,"explain":"Cấu trúc 「除了……以外，还……」(Ngoài... ra, còn...): tiếng Anh + tiếng Trung + tiếng Nhật = 3 ngôn ngữ."},{"id":"L3-Q05","section":"Nghe Hiểu","sec_key":"listening","tts":"医生说我的感冒不严重，多喝温水，按时吃药，休息两天就好了。","transcript":"Yīshēng shuō wǒ de gǎnmào bù yánzhòng, duō hē wēnshuǐ, ànshí chī yào, xiūxi liǎng tiān jiù hǎo le.","prompt":"Bác sĩ nhận xét tình trạng cảm cúm của người nói thế nào?","options":["A. Rất nghiêm trọng, phải nhập viện","B. Không nghiêm trọng, uống nước ấm, uống thuốc đúng giờ và nghỉ 2 ngày là khỏi","C. Cần phải phẫu thuật","D. Phải nghỉ làm 1 tháng"],"answer":1,"explain":"「不严重」(không nghiêm trọng), 「多喝温水，按时吃药，休息两天就好了」(uống nhiều nước ấm, uống thuốc đúng giờ, nghỉ 2 ngày là khỏi)."},{"id":"L3-Q06","section":"Nghe Hiểu","sec_key":"listening","tts":"这家咖啡馆环境很安静，而且无线网很快，非常适合周末来复习功课。","transcript":"Zhè jiā kāfēiguǎn huánjìng hěn ānjìng, érqiě wúxiànwǎng hěn kuài, fēicháng shìhé zhōumò lái fùxí gōngkè.","prompt":"Vì sao quán cà phê này phù hợp để ôn bài cuối tuần?","options":["A. Vì đồ uống miễn phí","B. Vì không gian yên tĩnh và Wi-Fi rất nhanh","C. Vì mở cửa 24/24","D. Vì có nhạc sống sôi động"],"answer":1,"explain":"「环境很安静」(không gian yên tĩnh) và 「无线网很快」(mạng Wi-Fi rất nhanh)."},{"id":"L3-Q07","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn câu chữ 「把」 ĐÚNG ngữ pháp:","options":["A. 请你把护照放桌子上。","B. 请你把护照放在桌子上。","C. 请你把护照没放在桌子上。","D. 请你放在桌子上把护照。"],"answer":1,"explain":"Trong câu chữ 「把」, động từ không thể đứng trơ một mình mà cần thành phần khác đi kèm (ở đây là 「放在桌子上」). Phủ định 「没/别」 phải đặt trước 「把」."},{"id":"L3-Q08","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Điền từ phù hợp vào câu bị động: 桌上的蛋糕___小猫偷吃光了。","options":["A. 把 (bǎ)","B. 被 (bèi)","C. 比 (bǐ)","D. 向 (xiàng)"],"answer":1,"explain":"Chủ ngữ 「桌上的蛋糕」(chiếc bánh) chịu tác động bị mèo ăn sạch → dùng câu bị động 「被」."},{"id":"L3-Q09","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn bổ ngữ xu hướng phù hợp: 只要坚持学___，你的中文一定会越来越流利。","options":["A. 下去 (xiàqù)","B. 出来 (chūlái)","C. 过去 (guòqù)","D. 回来 (huílái)"],"answer":0,"explain":"「Động từ + 下去」(学下去) diễn tả tiếp tục duy trì hành động đang diễn ra."},{"id":"L3-Q10","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn cấu trúc đúng: 这道菜看___很辣，其实吃起来味道很香。","options":["A. 起来 (qǐlái)","B. 下来 (xiàlái)","C. 进去 (jìnqù)","D. 过来 (guòlái)"],"answer":0,"explain":"「看起来」(trông có vẻ) và 「吃起来」(ăn vào thấy) dùng 「起来」 để diễn đạt đánh giá qua giác quan."},{"id":"L3-Q11","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn cặp liên từ đúng: 他___学习成绩优秀，___经常热心帮助同学。","options":["A. 虽然……但是……","B. 不但……而且……","C. 只有……才……","D. 不是……而是……"],"answer":1,"explain":"Hai vế bổ sung ý tăng tiến tích cực → dùng 「不但……而且……」(Không những... mà còn...)."},{"id":"L3-Q12","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn cấu trúc đúng: 汉字写得___多，记得___牢。","options":["A. 越……越……","B. 一边……一边……","C. 又……又……","D. 先……再……"],"answer":0,"explain":"「越……越……」(càng... càng...): chữ Hán viết càng nhiều thì nhớ càng chắc."},{"id":"L3-Q13","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Phân biệt 「还是」 và 「或者」: 周末我们可以去看电影，___去爬山，我都同意。","options":["A. 还是 (háishi)","B. 或者 (huòzhě)","C. 可是 (kěshì)","D. 而是 (érshì)"],"answer":1,"explain":"Trong câu trần thuật đưa ra các lựa chọn, dùng 「或者」; 「还是」 dùng trong câu hỏi lựa chọn."},{"id":"L3-Q14","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn bổ ngữ khả năng đúng: 作业太多了，我今天晚上写___。","options":["A. 不完 (bù wán)","B. 没完 (méi wán)","C. 完了 (wánle)","D. 很完 (hěn wán)"],"answer":0,"explain":"Bổ ngữ khả năng dạng phủ định 「Động từ + 不 + Bổ ngữ」: 写不完 = không thể viết xong nổi."},{"id":"L3-Q15","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「许多人觉得记生词很难，其实只要每天花十分钟复习旧词，把新词放进句子里练习，记忆效果就会好得多。」 — Tác giả khuyên cách nhớ từ mới nào?","options":["A. Học thuộc 200 từ một ngày rồi thôi","B. Mỗi ngày ôn từ cũ 10 phút và đặt từ mới vào câu để luyện","C. Chỉ xem phim không cần ôn từ","D. Chép đi chép lại một từ 100 lần không cần nghĩa"],"answer":1,"explain":"Đoạn văn nêu hai bí quyết: 「每天花十分钟复习旧词」 và 「把新词放进句子里练习」."},{"id":"L3-Q16","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn ngắn: 「随着智能手机的普及，越来越多的人习惯用手机支付，出门甚至不用带现金。」 — Hiện tượng nào đang được mô tả?","options":["A. Mọi người không thích dùng điện thoại nữa","B. Thanh toán bằng điện thoại ngày càng phổ biến, ra ngoài thậm chí không cần mang tiền mặt","C. Ngân hàng đóng cửa toàn bộ","D. Điện thoại thông minh ngày càng đắt"],"answer":1,"explain":"「用手机支付」(thanh toán bằng điện thoại) và 「不用带现金」(không cần mang tiền mặt)."},{"id":"L3-Q17","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「张经理本来打算星期五飞去上海出差，但因为客户临时改了时间，他不得不把机票改签到下星期一。」 — Vì sao Giám đốc Trương đổi vé máy bay?","options":["A. Vì thời tiết xấu","B. Vì khách hàng đột ngột đổi lịch (客户临时改了时间)","C. Vì quên mang hộ chiếu","D. Vì bị ốm"],"answer":1,"explain":"「因为客户临时改了时间」: vì khách hàng đột xuất thay đổi thời gian nên phải đổi vé sang thứ Hai tuần sau (改签)."},{"id":"L3-Q18","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc câu: 「养成早睡早起的习惯，不仅能提高白天的工作效率，对身体健康也非常有帮助。」 — Thói quen ngủ sớm dậy sớm mang lại lợi ích gì?","options":["A. Chỉ giúp tiết kiệm tiền điện","B. Nâng cao hiệu suất làm việc ban ngày và tốt cho sức khỏe","C. Làm giảm thời gian học tập","D. Khiến cơ thể mệt mỏi hơn"],"answer":1,"explain":"「提高白天的工作效率」(tăng hiệu suất công việc ban ngày) và 「对身体健康也非常有帮助」(rất có ích cho sức khỏe)."},{"id":"L3-Q19","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn ngắn: 「虽然网购既方便又省时，但有时候收到的商品和图片不太一样，所以买之前最好看看其他买家的评价。」 — Lời khuyên trước khi mua hàng online là gì?","options":["A. Không bao giờ mua hàng online","B. Xem đánh giá của những người mua trước (其他买家的评价)","C. Luôn chọn sản phẩm rẻ nhất","D. Chỉ mua vào ban đêm"],"answer":1,"explain":"「买之前最好看看其他买家的评价」: trước khi mua tốt nhất nên xem đánh giá của các người mua khác."},{"id":"L3-Q20","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「学习外语就像种树一样，不能急于求成，每天浇一点水，时间长了自然会开花结果。」 — Tác giả ví việc học ngoại ngữ với việc trồng cây nhằm nhấn mạnh điều gì?","options":["A. Học ngoại ngữ cần kiên trì tích lũy đều đặn mỗi ngày, không thể nóng vội","B. Chỉ nên học ngoại ngữ vào mùa xuân","C. Học ngoại ngữ tốn rất nhiều tiền","D. Không cần luyện tập vẫn giỏi"],"answer":0,"explain":"「不能急于求成，每天浇一点水，时间长了自然会开花结果」: không thể nóng vội, kiên trì mỗi ngày một chút thì lâu dần sẽ đơm hoa kết trái."}]},{"level":4,"code":"LEVEL_4","title":"Đề Thi Thử Cấp Độ 4 — Trung Cấp 2","short_label":"Cấp 4 · HSK 4 / B2","standards":"HSK 4 (HSK 3.0 Cấp 4) · TOCFL Band B2 (Cao Cấp) · CEFR B2","vocab_target":"2.500 – 3.500 từ vựng","duration_min":30,"pass_pct":60,"hsk_max":300,"tocfl_band":"Band B · Cao Cấp (L4)","cefr":"B2","description":"Đánh giá năng lực thảo luận chuyên sâu nhiều chủ đề công sở, xã hội, công nghệ; phân biệt từ cận nghĩa chuẩn xác và làm chủ các cấu trúc câu phức.","questions":[{"id":"L4-Q01","section":"Nghe Hiểu","sec_key":"listening","tts":"既然你已经答应了帮助团队完成这个项目，就应该负责到底，不能中途放弃。","transcript":"Jìrán nǐ yǐjīng dāying le bāngzhù tuánduì wánchéng zhège xiàngmù, jiù yīnggāi fùzé dàodǐ, bù néng zhōngtú fàngqì.","prompt":"Người nói muốn nhấn mạnh điều gì?","options":["A. Dự án này nên hủy bỏ ngay lập tức","B. Đã nhận lời giúp nhóm thì nên chịu trách nhiệm đến cùng, không bỏ cuộc giữa chừng","C. Không nên tham gia làm việc nhóm","D. Dự án đã hoàn thành xong rồi"],"answer":1,"explain":"Cấu trúc 「既然……就……」(Đã... thì...): đã đồng ý giúp nhóm thì phải 「负责到底」(chịu trách nhiệm đến cùng)."},{"id":"L4-Q02","section":"Nghe Hiểu","sec_key":"listening","tts":"无论遇到多大的困难，只要团队成员互相支持、积极沟通，总能找到解决的办法。","transcript":"Wúlùn yùdào duō dà de kùnnan, zhǐyào tuánduì chéngyuán hùxiāng zhīchí, jījí gōutōng, zǒng néng zhǎodào jiějué de bànfǎ.","prompt":"Theo người nói, chìa khóa để vượt qua khó khăn trong nhóm là gì?","options":["A. Hỗ trợ lẫn nhau và giao tiếp tích cực","B. Tăng ngân sách thật nhiều","C. Thay đổi toàn bộ thành viên","D. Làm việc độc lập không trao đổi"],"answer":0,"explain":"「互相支持、积极沟通」 nghĩa là hỗ trợ lẫn nhau và giao tiếp tích cực."},{"id":"L4-Q03","section":"Nghe Hiểu","sec_key":"listening","tts":"刚搬到新城市时，我对这里的气候和饮食都不太习惯，但过了三个月就完全适应了。","transcript":"Gāng bāndào xīn chéngshì shí, wǒ duì zhèlǐ de qìhòu hé yǐnshí dōu bú tài xíguàn, dàn guòle sān ge yuè jiù wánquán shìyìng le.","prompt":"Sau 3 tháng sống ở thành phố mới, người nói cảm thấy thế nào?","options":["A. Vẫn không ăn được đồ ăn địa phương","B. Muốn chuyển về quê ngay","C. Đã hoàn toàn thích nghi (完全适应了)","D. Chỉ quen khí hậu, chưa quen đồ ăn"],"answer":2,"explain":"「过了三个月就完全适应了」: sau 3 tháng thì hoàn toàn thích nghi."},{"id":"L4-Q04","section":"Nghe Hiểu","sec_key":"listening","tts":"这次市场调查的结果显示，年轻消费者最看重的不仅是价格，更是产品的环保理念。","transcript":"Zhè cì shìchǎng diàochá de jiéguǒ xiǎnshì, niánqīng xiāofèizhě zuì kànzhòng de bùjǐn shì jiàgé, gèng shì chǎnpǐn de huánbǎo lǐniàn.","prompt":"Theo khảo sát thị trường, người tiêu dùng trẻ coi trọng yếu tố nào hơn cả giá cả?","options":["A. Bao bì thật lớn","B. Triết lý thân thiện môi trường của sản phẩm (环保理念)","C. Quảng cáo trên truyền hình","D. Cửa hàng có nhiều chi nhánh"],"answer":1,"explain":"「不仅是价格，更是产品的环保理念」: không chỉ là giá cả mà hơn thế nữa là tính thân thiện môi trường của sản phẩm."},{"id":"L4-Q05","section":"Nghe Hiểu","sec_key":"listening","tts":"尽管昨晚加班到很晚，她今天早上还是准时到达了会场，并出色地完成了演讲。","transcript":"Jǐnguǎn zuówǎn jiābān dào hěn wǎn, tā jīntiān zǎoshang háishi zhǔnshí dàodá le huìchǎng, bìng chūsè de wánchéng le yǎnjiǎng.","prompt":"Điều nào đúng về cô ấy trong đoạn nghe?","options":["A. Cô ấy đến muộn vì tăng ca","B. Cô ấy hủy bài thuyết trình","C. Tuy tăng ca muộn nhưng cô ấy vẫn đến đúng giờ và thuyết trình xuất sắc","D. Cô ấy nhờ đồng nghiệp thuyết trình thay"],"answer":2,"explain":"「准时到达了会场，并出色地完成了演讲」: đến hội trường đúng giờ và hoàn thành bài diễn thuyết một cách xuất sắc."},{"id":"L4-Q06","section":"Nghe Hiểu","sec_key":"listening","tts":"为了缓解工作压力，专家建议每隔一小时起身活动五分钟，同时减少睡前看手机的时间。","transcript":"Wèile huǎnjiě gōngzuò yālì, zhuānjiā jiànyì měi gé yì xiǎoshí qǐshēn huódòng wǔ fēnzhōng, tóngshí jiǎnshǎo shuìqián kàn shǒujī de shíjiān.","prompt":"Chuyên gia khuyên làm gì để giảm căng thẳng công việc?","options":["A. Mỗi tiếng đứng dậy vận động 5 phút và giảm xem điện thoại trước khi ngủ","B. Làm việc liên tục 4 tiếng không nghỉ","C. Uống nhiều cà phê vào buổi tối","D. Nghỉ việc một tuần"],"answer":0,"explain":"Hai lời khuyên rõ ràng: 「每隔一小时起身活动五分钟」 và 「减少睡前看手机的时间」."},{"id":"L4-Q07","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Phân biệt 「适应」 và 「适合」: 这份工作的节奏很适合我，我也已经___了这里的办公文化。","options":["A. 适合 (shìhé)","B. 适应 (shìyìng)","C. 合适 (héshì)","D. 随便 (suíbiàn)"],"answer":1,"explain":"「适合」 là phù hợp (vật/việc hợp với ai); 「适应」 là thích nghi (con người làm quen với môi trường/văn hóa mới)."},{"id":"L4-Q08","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Phân biệt 「偶尔」 và 「偶然」: 我平时很少喝咖啡，只是在特别困的时候___喝一杯。","options":["A. 偶尔 (ǒu'ěr)","B. 偶然 (ǒurán)","C. 突然 (tūrán)","D. 竟然 (jìngrán)"],"answer":0,"explain":"「偶尔」 là phó từ chỉ tần suất (thỉnh thoảng, đối lập với 经常); 「偶然」 là tính từ/phó từ chỉ sự tình cờ ngẫu nhiên (đối lập với 必然)."},{"id":"L4-Q09","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn liên từ đúng: ___天气怎么样，马拉松比赛都将按计划举行。","options":["A. 尽管 (jǐnguǎn)","B. 不管 (bùguǎn)","C. 既然 (jìrán)","D. 即使 (jíshǐ)"],"answer":1,"explain":"「不管 + từ nghi vấn (怎么样) + 都」 nghĩa là bất kể thời tiết thế nào cũng...; 「尽管」 đi với sự thật xác định."},{"id":"L4-Q10","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ đúng: 经过反复___，两个部门终于就合作方案达成了一致。","options":["A. 商量 (shāngliang)","B. 批评 (pīpíng)","C. 拒绝 (jùjué)","D. 怀疑 (huáiyí)"],"answer":0,"explain":"「经过反复商量……达成了一致」: sau nhiều lần bàn bạc thương lượng, hai phòng ban đã đạt được thống nhất."},{"id":"L4-Q11","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn phó từ biểu thị sự ngạc nhiên (không ngờ lại): 没想到平时那么内向的他，在舞台上___表现得如此自信！","options":["A. 竟然 (jìngrán)","B. 果然 (guǒrán)","C. 依然 (yīrán)","D. 必然 (bìrán)"],"answer":0,"explain":"「竟然」 diễn tả sự bất ngờ ngoài dự đoán (không ngờ lại...); 「果然」 diễn tả đúng như dự đoán."},{"id":"L4-Q12","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn cấu trúc đúng: ___他自己亲自去调查，___无法了解事情的真相。","options":["A. 除非……否则……","B. 只要……就……","C. 无论……都……","D. 宁可……也不……"],"answer":0,"explain":"「除非……否则……」(Trừ phi... nếu không thì...): trừ phi đích thân đi điều tra, nếu không sẽ chẳng thể biết sự thật."},{"id":"L4-Q13","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ phù hợp: 这篇报道的数据非常___，没有任何夸大或错误的地方。","options":["A. 准确 (zhǔnquè)","B. 热闹 (rènao)","C. 粗心 (cūxīn)","D. 紧张 (jǐnzhāng)"],"answer":0,"explain":"「数据准确」 nghĩa là số liệu chính xác."},{"id":"L4-Q14","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Điền từ nối phù hợp: 人工智能虽然大大提高了生产效率，___也带来了部分岗位转型的挑战。","options":["A. 因此","B. 然而","C. 此外","D. 于是"],"answer":1,"explain":"「然而」(tuy nhiên) nối hai vế đối lập trong văn viết trang trọng (tăng hiệu suất ↔ thách thức chuyển đổi việc làm)."},{"id":"L4-Q15","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「研究表明，把大目标拆分成每天可执行的小任务，不仅能降低心理压力，还能让人在每次完成小目标后获得成就感，从而更容易长期坚持。」 — Lợi ích của việc chia nhỏ mục tiêu lớn là gì?","options":["A. Giúp hoàn thành mọi việc trong 1 ngày","B. Giảm áp lực tâm lý, tạo cảm giác thành tựu và dễ kiên trì lâu dài hơn","C. Không cần lập kế hoạch nữa","D. Giảm yêu cầu chất lượng công việc"],"answer":1,"explain":"Đoạn văn nêu rõ 3 lợi ích: 「降低心理压力」(giảm áp lực tâm lý), 「获得成就感」(có cảm giác thành tựu), 「更容易长期坚持」(dễ kiên trì lâu dài)."},{"id":"L4-Q16","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「在跨文化交流中，同样的手势在不同国家可能代表着截然不同的含义。因此，提前了解当地习俗是避免误会的重要前提。」 — Tác giả khuyên điều gì khi giao tiếp đa văn hóa?","options":["A. Không nên dùng bất kỳ ngôn ngữ cơ thể nào","B. Tìm hiểu trước phong tục địa phương để tránh hiểu lầm","C. Chỉ giao tiếp qua email","D. Cử chỉ ở mọi quốc gia đều giống nhau"],"answer":1,"explain":"「提前了解当地习俗是避免误会的重要前提」: tìm hiểu trước phong tục địa phương là tiền đề quan trọng để tránh hiểu lầm."},{"id":"L4-Q17","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn ngắn: 「所谓“有效沟通”，绝不只是把自己的观点说出来，更重要的是耐心倾听对方的需求与顾虑。」 — Theo đoạn văn, 'giao tiếp hiệu quả' coi trọng điều gì hơn?","options":["A. Nói thật nhanh và thật nhiều","B. Kiên nhẫn lắng nghe nhu cầu và băn khoăn của đối phương","C. Luôn tranh luận để giành phần thắng","D. Chỉ nêu quan điểm cá nhân"],"answer":1,"explain":"「更重要的是耐心倾听对方的需求与顾虑」: quan trọng hơn là kiên nhẫn lắng nghe nhu cầu và mối lo ngại của đối phương."},{"id":"L4-Q18","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「近年来，越来越多都市年轻人选择在周末去郊区露营，远离城市喧嚣，在自然中放松身心。」 — Vì sao giới trẻ thành thị thích đi cắm trại ngoại ô cuối tuần?","options":["A. Vì giá nhà ở thành phố giảm","B. Để rời xa sự ồn ào đô thị và thư giãn thân tâm giữa thiên nhiên","C. Vì ở thành phố không có điện","D. Để tránh phải gặp bạn bè"],"answer":1,"explain":"「远离城市喧嚣，在自然中放松身心」: rời xa sự náo nhiệt của đô thị, thư giãn thân tâm giữa thiên nhiên."},{"id":"L4-Q19","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「阅读纸质书时，人们往往更容易集中注意力，对内容的深度理解也优于碎片化的手机浏览。」 — Ưu điểm của việc đọc sách giấy được nêu trong bài là gì?","options":["A. Rẻ hơn và nhẹ hơn điện thoại","B. Dễ tập trung chú ý và hiểu sâu nội dung hơn so với lướt điện thoại rời rạc","C. Có thể cập nhật tin tức mỗi giây","D. Không cần ánh sáng vẫn đọc được"],"answer":1,"explain":"「更容易集中注意力，对内容的深度理解也优于碎片化的手机浏览」."},{"id":"L4-Q20","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn ngắn: 「失败本身并不可怕，可怕的是在失败后失去总结经验的勇气，重复犯同样的错误。」 — Ý chính của câu này là gì?","options":["A. Con người không bao giờ được phép thất bại","B. Điều đáng sợ không phải thất bại mà là không dám rút kinh nghiệm và lặp lại sai lầm cũ","C. Thất bại càng nhiều thì càng không cần cố gắng","D. Chỉ những người may mắn mới thành công"],"answer":1,"explain":"「可怕的是在失败后失去总结经验的勇气，重复犯同样的错误」: điều đáng sợ là mất dũng khí đúc kết kinh nghiệm và lặp lại sai lầm cũ."}]},{"level":5,"code":"LEVEL_5","title":"Đề Thi Thử Cấp Độ 5 — Cao Cấp 1","short_label":"Cấp 5 · HSK 5 / C1","standards":"HSK 5 (HSK 3.0 Cấp 5) · TOCFL Band C1 (Lưu Loát) · CEFR C1","vocab_target":"4.000 – 5.500 từ vựng & thành ngữ","duration_min":35,"pass_pct":60,"hsk_max":300,"tocfl_band":"Band C · Lưu Loát (L5)","cefr":"C1","description":"Đánh giá năng lực đọc báo chí, bài luận kinh tế – xã hội – tâm lý; vận dụng thành ngữ (成语) chuẩn xác và phân tích lập luận văn viết nâng cao.","questions":[{"id":"L5-Q01","section":"Nghe Hiểu","sec_key":"listening","tts":"学习一门语言贵在循序渐进，切忌急功近利，否则很容易半途而废。","transcript":"Xuéxí yì mén yǔyán guì zài xúnxù-jiànjìn, qièjì jígōng-jìnlì, fǒuzé hěn róngyì bàntú-érfèi.","prompt":"Thành ngữ 「循序渐进」 trong câu nghe mang ý nghĩa nào?","options":["A. Học dồn ép trong thời gian ngắn nhất","B. Tiến từng bước một theo trình tự vững chắc","C. Bỏ cuộc giữa chừng khi gặp khó","D. Chỉ học lý thuyết không thực hành"],"answer":1,"explain":"「循序渐进」(tuần tự tiệm tiến) = tiến bước từng bậc theo đúng trình tự; trái nghĩa với 「急功近利」(nóng vội cầu lợi trước mắt)."},{"id":"L5-Q02","section":"Nghe Hiểu","sec_key":"listening","tts":"与其在事后懊悔当初没有做好准备，不如现在就踏踏实实地把每个细节落实到位。","transcript":"Yǔqí zài shìhòu àohuǐ dāngchū méiyǒu zuòhǎo zhǔnbèi, bùrú xiànzài jiù tātāshíshí de bǎ měi ge xìjié luòshí dàowèi.","prompt":"Người nói khuyên chúng ta nên làm gì?","options":["A. Chờ sự việc xảy ra rồi mới xử lý","B. Thay vì hối hận về sau, hãy bắt tay làm chắc chắn từng chi tiết ngay bây giờ","C. Bỏ qua các chi tiết nhỏ để làm nhanh","D. Giao hết việc cho người khác"],"answer":1,"explain":"Cấu trúc 「与其 A，不如 B」(Thay vì A, chi bằng B): chi bằng ngay bây giờ làm chắc chắn từng chi tiết (把每个细节落实到位)."},{"id":"L5-Q03","section":"Nghe Hiểu","sec_key":"listening","tts":"这项新政策虽然短期内会增加企业的合规成本，但从长远来看，却能显著提升行业整体竞争力。","transcript":"Zhè xiàng xīn zhèngcè suīrán duǎnqī nèi huì zēngjiā qǐyè de héguī chéngběn, dàn cóng chángyuǎn lái kàn, què néng xiǎnzhù tíshēng hángyè zhěngtǐ jìngzhēnglì.","prompt":"Tác động dài hạn của chính sách mới là gì?","options":["A. Làm doanh nghiệp phá sản hàng loạt","B. Nâng cao rõ rệt năng lực cạnh tranh chung của cả ngành","C. Giảm chất lượng sản phẩm","D. Không có tác động gì đáng kể"],"answer":1,"explain":"「从长远来看，却能显著提升行业整体竞争力」: xét về dài hạn lại giúp nâng cao rõ rệt sức cạnh tranh toàn ngành."},{"id":"L5-Q04","section":"Nghe Hiểu","sec_key":"listening","tts":"初次尝试创业难免会遇到波折，但若因此就全盘否定自己的能力，未免过于悲观了。","transcript":"Chūcì chángshì chuàngyè nánmiǎn huì yùdào bōzhé, dàn ruò yīncǐ jiù quánpán fǒudìng zìjǐ de nénglì, wèimiǎn guòyú bēiguān le.","prompt":"Thái độ của người nói đối với việc tự phủ định bản thân khi gặp trắc trở khởi nghiệp là gì?","options":["A. Hoàn toàn đồng tình","B. Cho rằng như vậy là hơi quá bi quan (未免过于悲观)","C. Khuyên không nên khởi nghiệp bao giờ","D. Thờ ơ không quan tâm"],"answer":1,"explain":"「难免」(khó tránh khỏi) vs 「未免」(hơi quá, khó tránh cảm giác...): phủ định sạch trơn năng lực bản thân thì hơi quá bi quan."},{"id":"L5-Q05","section":"Nghe Hiểu","sec_key":"listening","tts":"这家老字号茶馆之所以能历经百年仍客源不断，靠的正是对原料品质始终如一的坚守。","transcript":"Zhè jiā lǎozìhào cháguǎn zhī suǒyǐ néng lìjīng bǎinián réng kèyuán búduàn, kào de zhèng shì duì yuánliào pǐnzhì shǐzhōng-rúyī de jiānshǒu.","prompt":"Bí quyết giúp quán trà trăm năm tuổi vẫn đông khách là gì?","options":["A. Giảm giá mạnh mỗi tuần","B. Luôn kiên định giữ vững chất lượng nguyên liệu trước sau như một","C. Đổi tên thương hiệu liên tục","D. Chỉ phục vụ khách du lịch nước ngoài"],"answer":1,"explain":"「对原料品质始终如一的坚守」: sự kiên trì giữ vững chất lượng nguyên liệu trước sau như một."},{"id":"L5-Q06","section":"Nghe Hiểu","sec_key":"listening","tts":"面对海量的网络信息，培养独立思考和辨别真伪的能力，比单纯记忆知识更为关键。","transcript":"Miànduì hǎiliàng de wǎngluò xìnxī, péiyǎng dúlì sīkǎo hé biànbié zhēnwěi de nénglì, bǐ dānchún jìyì zhīshi gèng wéi guānjiàn.","prompt":"Trong thời đại thông tin khổng lồ trên mạng, năng lực nào quan trọng hơn việc ghi nhớ kiến thức đơn thuần?","options":["A. Tốc độ gõ bàn phím","B. Tư duy độc lập và khả năng phân biệt thật giả (独立思考和辨别真伪)","C. Số lượng tài khoản mạng xã hội","D. Khả năng đọc lướt thật nhanh"],"answer":1,"explain":"「培养独立思考和辨别真伪的能力」 là trọng tâm quan trọng hơn ghi nhớ máy móc."},{"id":"L5-Q07","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn thành ngữ phù hợp: 这篇演讲稿原本已经非常精炼了，再强行加上多余的例子反而是___。","options":["A. 画蛇添足 (vẽ rắn thêm chân)","B. 雪中送炭 (đưa than giữa trời tuyết)","C. 实事求是 (thực sự cầu thị)","D. 坚持不懈 (kiên trì không ngừng)"],"answer":0,"explain":"「画蛇添足」(vẽ rắn thêm chân) chỉ việc làm thừa thãi khiến kết quả ngược lại kém hay hơn."},{"id":"L5-Q08","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ đúng: 这座古城在保留传统风貌的同时，也巧妙地___了现代设计元素。","options":["A. 融入 (róngrù)","B. 摆脱 (bǎituō)","C. 忽视 (hūshì)","D. 阻碍 (zǔ'ài)"],"answer":0,"explain":"「融入现代设计元素」: hòa quyện / lồng ghép khéo léo các yếu tố thiết kế hiện đại."},{"id":"L5-Q09","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn cặp từ nối phù hợp: ___预算十分有限，他们___设法把这场公益展览办得有声有色。","options":["A. 哪怕……也……","B. 既然……就……","C. 宁可……也不……","D. 只要……就……"],"answer":0,"explain":"「哪怕……也……」(Cho dù... cũng...) diễn tả sự nhượng bộ mạnh để nhấn mạnh kết quả tích cực bất chấp hạn chế."},{"id":"L5-Q10","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Phân biệt từ cận nghĩa: 老师对他的这篇论文给予了高度___。","options":["A. 评价 (píngjià)","B. 评论 (pínglùn)","C. 批评 (pīpíng)","D. 评比 (píngbǐ)"],"answer":0,"explain":"Collocation chuẩn: 「给予高度评价」(dành sự đánh giá rất cao)."},{"id":"L5-Q11","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ điền đúng: 良好的睡眠质量对提升记忆力起着___的作用。","options":["A. 至关重要 (zhìguān zhòngyào)","B. 微不足道 (wēi bù zú dào)","C. 莫名其妙 (mòmíng qímiào)","D. 自相矛盾 (zì xiāng máodùn)"],"answer":0,"explain":"「起着至关重要的作用」: đóng vai trò vô cùng quan trọng (mẫu câu kinh điển trong HSK 5/TOCFL C1)."},{"id":"L5-Q12","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn động từ kết hợp chuẩn (Collocation): 为了___城乡教育差距，当地政府启动了远程智慧课堂项目。","options":["A. 缩小 (suōxiǎo)","B. 降低 (jiàngdī)","C. 减少 (jiǎnshǎo)","D. 取消 (qǔxiāo)"],"answer":0,"explain":"Đi với 「差距」(khoảng cách chênh lệch) phải dùng động từ 「缩小差距」(thu hẹp khoảng cách)."},{"id":"L5-Q13","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn cấu trúc đúng: 这项发明___改变了人们的出行方式，___催生了全新的产业链。","options":["A. 不仅……更……","B. 不是……而是……","C. 虽然……但是……","D. 与其……不如……"],"answer":0,"explain":"「不仅……更……」(không những... mà còn hơn thế nữa...) diễn tả tầng ý tăng tiến."},{"id":"L5-Q14","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ đúng nghĩa 'làm rõ, giải thích minh bạch': 面对外界的种种猜测，公司发言人第一时间召开记者会，___了事实真相。","options":["A. 澄清 (chéngqīng)","B. 隐瞒 (yǐnmán)","C. 渲染 (xuànrǎn)","D. 推迟 (tuīchí)"],"answer":0,"explain":"「澄清事实真相」 nghĩa là làm sáng tỏ, đính chính sự thật trước các đồn đoán."},{"id":"L5-Q15","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「心理学中的“间隔效应”指出，把十小时的学习分散到十天内每天一小时，其长期记忆留存率远远高于在一天内连续突击十小时。这也是现代记忆软件采用间隔重复算法的核心依据。」 — 'Hiệu ứng giãn cách' (间隔效应) chứng minh điều gì?","options":["A. Học dồn 10 tiếng trong 1 ngày giúp nhớ lâu nhất","B. Phân bổ đều 1 giờ/ngày trong 10 ngày cho tỷ lệ ghi nhớ dài hạn cao hơn hẳn học nhồi nhét","C. Phần mềm học tập không cần thuật toán ôn tập","D. Mỗi ngày chỉ nên học tối đa 5 phút"],"answer":1,"explain":"「分散到十天内每天一小时，其长期记忆留存率远远高于在一天内连续突击十小时」 — chính là nền tảng khoa học của FSRS."},{"id":"L5-Q16","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「城市更新并非简单地推倒重来，而是要在改善居民生活便利性的同时，守护那些承载着城市记忆的历史街区。」 — Quan điểm của tác giả về 'chỉnh trang đô thị' (城市更新) là gì?","options":["A. Phá bỏ toàn bộ khu phố cũ để xây mới","B. Vừa cải thiện tiện ích sống cho cư dân, vừa bảo tồn các khu phố lịch sử lưu giữ ký ức đô thị","C. Giữ nguyên mọi thứ không sửa chữa gì","D. Chỉ tập trung phát triển trung tâm thương mại"],"answer":1,"explain":"「并非简单地推倒重来，而是要在改善……的同时，守护……历史街区」."},{"id":"L5-Q17","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「许多看似一夜成名的创作者，背后其实经历了数年的默默积累。人们往往只看见聚光灯下的掌声，却忽略了台下无数次的打磨与试错。」 — Đoạn văn muốn phê phán hay nhắc nhở điều gì?","options":["A. Thành công hoàn toàn do may mắn ngẫu nhiên","B. Đằng sau thành công tưởng như 'nổi tiếng sau một đêm' là nhiều năm âm thầm tích lũy và thử sai","C. Người sáng tạo không cần luyện tập","D. Ánh đèn sân khấu không quan trọng"],"answer":1,"explain":"「背后其实经历了数年的默默积累……台下无数次的打磨与试错」: thành công đòi hỏi quá trình mài giũa lâu dài."},{"id":"L5-Q18","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「随着远程办公逐渐常态化，企业管理者的考核重点正从“员工在工位坐了多久”转向“实际交付的成果质量”。」 — Sự thay đổi trong cách đánh giá nhân sự khi làm việc từ xa là gì?","options":["A. Chuyển từ tính thời gian ngồi tại bàn sang đánh giá chất lượng kết quả thực tế","B. Yêu cầu nhân viên làm việc nhiều giờ hơn","C. Bãi bỏ hoàn toàn việc đánh giá hiệu suất","D. Tăng cường kiểm tra chấm công vân tay"],"answer":0,"explain":"「从“在工位坐了多久”转向“实际交付的成果质量”」: chuyển trọng tâm sang chất lượng đầu ra thực tế."},{"id":"L5-Q19","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「一项追踪十年的健康调研表明，保持适度社交与规律运动同样重要，长期孤独感会显著削弱人的免疫系统功能。」 — Kết luận rút ra từ khảo sát 10 năm là gì?","options":["A. Chỉ cần tập thể dục là đủ, không cần giao tiếp","B. Duy trì giao tiếp xã hội điều độ quan trọng ngang vận động; cô đơn kéo dài làm suy yếu miễn dịch","C. Giao tiếp xã hội càng ít càng khỏe mạnh","D. Hệ miễn dịch không chịu ảnh hưởng của tâm lý"],"answer":1,"explain":"「保持适度社交与规律运动同样重要，长期孤独感会显著削弱人的免疫系统功能」."},{"id":"L5-Q20","section":"Đọc Hiểu","sec_key":"reading","prompt":"Đọc đoạn văn: 「真正成熟的团队，不是永远没有分歧，而是能够在出现分歧时就事论事，将不同视角转化为优化方案的动力。」 — Đặc trưng của một tập thể thực sự trưởng thành là gì?","options":["A. Mọi người luôn đồng ý mọi ý kiến không phản biện","B. Khi có bất đồng biết thảo luận thẳng vào vấn đề và biến góc nhìn khác biệt thành động lực tối ưu giải pháp","C. Trưởng nhóm quyết định tất cả không cần hỏi ai","D. Tránh né mọi cuộc tranh luận"],"answer":1,"explain":"「就事论事」(bàn việc không công kích cá nhân) và 「将不同视角转化为优化方案的动力」."}]},{"level":6,"code":"LEVEL_6","title":"Đề Thi Thử Cấp Độ 6 — Cao Cấp 2 (Thông Thạo)","short_label":"Cấp 6 · HSK 6 / C2","standards":"HSK 6 / HSK 3.0 Cấp 6–9 · TOCFL Band C2 (Tinh Thông) · CEFR C2","vocab_target":"6.000 – 11.000+ từ vựng học thuật & cổ điển","duration_min":40,"pass_pct":60,"hsk_max":300,"tocfl_band":"Band C · Tinh Thông (L6)","cefr":"C2","description":"Đánh giá năng lực sử dụng tiếng Trung gần như bản ngữ: phát hiện câu sai ngữ pháp (病句 — đặc trưng HSK 6), sắc thái thành ngữ cao cấp, và suy luận văn bản học thuật – triết luận.","questions":[{"id":"L6-Q01","section":"Nghe Hiểu","sec_key":"listening","tts":"传统文化与现代科技并非水火不容的对立关系，相反，二者完全可以相辅相成，借助数字化手段让古老文明焕发新生。","transcript":"Chuántǒng wénhuà yǔ xiàndài kējì bìngfēi shuǐhuǒ-bùróng de duìlì guānxì, xiāngfǎn, èrzhě wánquán kěyǐ xiāngfǔ-xiāngchéng, jièzhù shùzìhuà shǒuduàn ràng gǔlǎo wénmíng huànfā xīnshēng.","prompt":"Mối quan hệ giữa văn hóa truyền thống và công nghệ hiện đại được diễn giả nhận định thế nào?","options":["A. Hoàn toàn xung khắc như nước với lửa","B. Có thể bổ trợ cùng phát triển (相辅相成), dùng số hóa thổi luồng sinh khí mới cho văn minh cổ","C. Công nghệ hiện đại sẽ xóa sổ văn hóa truyền thống","D. Văn hóa truyền thống không cần tiếp cận công nghệ"],"answer":1,"explain":"「并非水火不容……完全可以相辅相成」(không hề xung khắc như nước với lửa, mà hoàn toàn có thể bổ trợ cùng thành tựu)."},{"id":"L6-Q02","section":"Nghe Hiểu","sec_key":"listening","tts":"家庭教育对孩子品格的塑造往往是潜移默化的，父母日常的一言一行，比空洞的说教更具深远影响力。","transcript":"Jiātíng jiàoyù duì háizi pǐngé de sùzào wǎngwǎng shì qiányí-mòhuà de, fùmǔ rìcháng de yìyán-yìxíng, bǐ kōngdòng de shuōjiào gèng jù shēnyuǎn yǐngxiǎnglì.","prompt":"Nghĩa chính xác nhất của 「潜移默化」 trong đoạn nghe là gì?","options":["A. Tác động cưỡng ép tức thì","B. Thấm dần một cách tự nhiên, âm thầm mà sâu sắc theo thời gian","C. Dạy bảo bằng lý thuyết sáo rỗng","D. Thay đổi thất thường khó lường"],"answer":1,"explain":"「潜移默化」(tiềm di mặc hóa) chỉ sự ảnh hưởng âm thầm, thấm sâu vào tư tưởng và tính cách một cách tự nhiên."},{"id":"L6-Q03","section":"Nghe Hiểu","sec_key":"listening","tts":"企业在高速扩张期尤其要居安思危、未雨绸缪，切不可被一时的营收增长冲昏头脑而忽视现金流风险。","transcript":"Qǐyè zài gāosù kuòzhāng qī yóuqí yào jū'ān-sīwēi, wèiyǔ-chóumóu, qiè bùkě bèi yìshí de yíngshōu zēngzhǎng chōnghūn tóunǎo ér hūshì xiànjīnliú fēngxiǎn.","prompt":"Lời cảnh báo dành cho doanh nghiệp trong giai đoạn mở rộng nhanh là gì?","options":["A. Nên vay tối đa để mở rộng càng nhanh càng tốt","B. Phải giữ tâm thế phòng xa khi đang thuận lợi, không chủ quan xem nhẹ rủi ro dòng tiền","C. Dừng mọi hoạt động tăng trưởng doanh thu","D. Rủi ro dòng tiền chỉ xảy ra ở doanh nghiệp nhỏ"],"answer":1,"explain":"「居安思危」(ở yên nghĩ tới nguy), 「未雨绸缪」(lo xa trước khi mưa tới) cảnh báo không được lơ là 「现金流风险」(rủi ro dòng tiền)."},{"id":"L6-Q04","section":"Nghe Hiểu","sec_key":"listening","tts":"学术研究切忌人云亦云，唯有敢于质疑既有定论、立足严谨实证，方能推动学科边界不断拓展。","transcript":"Xuéshù yánjiū qièjì rényún-yìyún, wéiyǒu gǎnyú zhìyí jìyǒu dìnglùn, lìzú yánjǐn shízhèng, fāng néng tuīdòng xuékē biānjiè búduàn tuòzhǎn.","prompt":"Theo diễn giả, điều kiện cốt lõi để mở rộng biên giới tri thức học thuật là gì?","options":["A. Lặp lại quan điểm số đông (人云亦云)","B. Dám chất vấn định kiến có sẵn dựa trên bằng chứng thực nghiệm nghiêm ngặt","C. Phủ nhận mọi thành tựu khoa học quá khứ","D. Tránh đưa ra giả thuyết mới"],"answer":1,"explain":"「切忌人云亦云」(tuyệt đối tránh nói theo số đông), 「敢于质疑既有定论、立足严谨实证」."},{"id":"L6-Q05","section":"Nghe Hiểu","sec_key":"listening","tts":"面对气候变化这一全球性议题，任何国家都无法独善其身，唯有深化多边协作，方能实现绿色低碳转型。","transcript":"Miànduì qìhòu biànhuà zhè yì quánqiúxìng yìtí, rènhé guójiā dōu wúfǎ dúshàn-qíshēn, wéiyǒu shēnhuà duōbiān xiézuò, fāng néng shíxiàn lǜsè dītàn zhuǎnxíng.","prompt":"Thành ngữ 「独善其身」 trong ngữ cảnh này biểu đạt ý gì?","options":["A. Tự mình đứng ngoài cuộc, chỉ lo cho lợi ích riêng mà tránh được tác động chung","B. Tự lực phát triển công nghệ xanh","C. Hợp tác đa phương sâu rộng","D. Gánh vác trách nhiệm toàn cầu"],"answer":0,"explain":"「任何国家都无法独善其身」 nghĩa là không quốc gia nào có thể đứng ngoài cuộc mà tự bảo toàn riêng mình trước biến đổi khí hậu."},{"id":"L6-Q06","section":"Nghe Hiểu","sec_key":"listening","tts":"真正的极简生活并非一味压抑物质需求，而是通过剔除冗余干扰，把有限的时间与精力聚焦于真正珍视的人和事。","transcript":"Zhēnzhèng de jíjiǎn shēnghuó bìngfēi yíwèi yāyì wùzhì xūqiú, ér shì tōngguò tīchú rǒngyú gānrǎo, bǎ yǒuxiàn de shíjiān yǔ jīnglì jùjiāo yú zhēnzhèng zhēnshì de rén hé shì.","prompt":"Bản chất của 'lối sống tối giản' (极简生活) theo đoạn nghe là gì?","options":["A. Cắt giảm toàn bộ chi tiêu bằng mọi giá","B. Loại bỏ nhiễu loạn dư thừa để tập trung thời gian, tâm sức cho những giá trị thực sự trân quý","C. Sống tách biệt hoàn toàn khỏi xã hội","D. Không sử dụng bất kỳ thiết bị hiện đại nào"],"answer":1,"explain":"「剔除冗余干扰，把有限的时间与精力聚焦于真正珍视的人和事」."},{"id":"L6-Q07","section":"Từ Vựng & Ngữ Pháp (Bệnh Cú HSK 6)","sec_key":"grammar","prompt":"【Tìm câu có lỗi ngữ pháp — 病句】 Chọn câu SAI ngữ pháp trong 4 câu sau:","options":["A. 通过这次实地考察，使我们深刻认识到环保工作的紧迫性。","B. 这次实地考察使我们深刻认识到环保工作的紧迫性。","C. 通过这次实地考察，我们深刻认识到环保工作的紧迫性。","D. 我们通过这次实地考察，深刻认识到环保工作的紧迫性。"],"answer":0,"explain":"Lỗi kinh điển số 1 của HSK 6: dùng đồng thời 「通过……」 và 「使……」 khiến câu bị THIẾU CHỦ NGỮ (chủ ngữ bị kẹt trong giới từ)."},{"id":"L6-Q08","section":"Từ Vựng & Ngữ Pháp (Bệnh Cú HSK 6)","sec_key":"grammar","prompt":"【Tìm câu có lỗi ngữ pháp — 病句】 Chọn câu SAI ngữ pháp trong 4 câu sau:","options":["A. 能否保持谦虚严谨的态度，是科研人员取得突破的关键。","B. 科研人员能否取得突破，取决于是否保持谦虚严谨的态度。","C. 保持谦虚严谨的态度，是科研人员取得突破的关键。","D. 能否保持谦虚严谨的态度，决定了科研人员能否取得突破。"],"answer":0,"explain":"Lỗi kinh điển HSK 6 「两面对一面」(2 mặt đối 1 mặt): câu A vế đầu dùng 「能否」(có thể hay không — 2 mặt), vế sau chỉ có 「取得突破」(đạt đột phá — 1 mặt). Các câu B, C, D đều cân đối 2-2 hoặc 1-1 chuẩn xác."},{"id":"L6-Q09","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn cặp từ chính xác nhất cho văn phong học thuật: 该理论不仅在当时引发了广泛___，至今仍对经济学界产生着深远___。","options":["A. 争议 / 影响","B. 吵架 / 效果","C. 讨论 / 结果","D. 争论 / 效率"],"answer":0,"explain":"Collocation học thuật chuẩn: 「引发广泛争议」(gây tranh cãi rộng rãi) và 「产生深远影响」(tạo ảnh hưởng sâu rộng)."},{"id":"L6-Q10","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn thành ngữ điền đúng: 两位大师虽流派迥异，但在艺术精神的最高境界上却___。","options":["A. 殊途同归 (đường khác nhưng cùng đích đến)","B. 南辕北辙 (đánh xe hướng Nam mà muốn lên Bắc)","C. 格格不入 (lạc lõng không hòa nhập)","D. 井底之蛙 (ếch ngồi đáy giếng)"],"answer":0,"explain":"「虽流派迥异……却殊途同归」: tuy trường phái khác hẳn nhau nhưng ở cảnh giới cao nhất lại đi về cùng một đích."},{"id":"L6-Q11","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ đúng sắc thái trang trọng: 历史文化遗产一旦遭到破坏，往往___，无法挽回。","options":["A. 不可逆转 (bùkě nìzhuǎn — không thể đảo ngược)","B. 微乎其微 (wēi hū qí wēi — cực kỳ nhỏ bé)","C. 轻而易举 (qīng ér yì jǔ — dễ như trở bàn tay)","D. 司空见惯 (sīkōng jiànguàn — quá quen thuộc)"],"answer":0,"explain":"「不可逆转，无法挽回」(không thể đảo ngược, không thể vãn hồi) khớp hoàn toàn ngữ cảnh bảo tồn di sản."},{"id":"L6-Q12","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ thích hợp: 这份战略规划既立足当下现实，又极具前瞻性，充分体现了决策者的___。","options":["A. 远见卓识 (tầm nhìn xa và tri kiến sâu sắc)","B. 急躁冒进 (nóng vội mạo hiểm)","C. 墨守成规 (bảo thủ khư khư lề lối cũ)","D. 优柔寡断 (do dự thiếu quyết đoán)"],"answer":0,"explain":"「极具前瞻性」(mang tính nhìn xa trông rộng) tương ứng trực tiếp với 「远见卓识」."},{"id":"L6-Q13","section":"Từ Vựng & Ngữ Pháp (Bệnh Cú HSK 6)","sec_key":"grammar","prompt":"【Tìm câu ĐÚNG ngữ pháp】 Câu nào sau đây KHÔNG mắc lỗi lặp nghĩa (语义重复) hay phủ định sai?","options":["A. 为了防止今后不再发生类似事故，公司完善了安全规范。","B. 大家心里都忍不住禁不住为他的精彩表现鼓掌。","C. 这位老教授大约有七十岁左右。","D. 为防止类似事故再次发生，公司全面完善了安全规范。"],"answer":3,"explain":"A sai phủ định kép (防止 + 不再 = ngăn không cho không xảy ra); B lặp nghĩa (忍不住 + 禁不住); C lặp nghĩa (大约 + 左右). Chỉ D chuẩn 100%!"},{"id":"L6-Q14","section":"Từ Vựng & Ngữ Pháp","sec_key":"grammar","prompt":"Chọn từ văn ngôn/học thuật phù hợp: 凡事皆有两面性，___一味追求效率而牺牲公平，社会的发展便难以持久。","options":["A. 倘若 (tǎngruò — giả sử nếu)","B. 况且 (kuàngqiě — huống chi)","C. 从而 (cóng'ér — từ đó mà)","D. 反而 (fǎn'ér — trái lại)"],"answer":0,"explain":"「倘若……便……」(Giả như... thì sẽ...) là cấu trúc giả thiết trang trọng bậc C2."},{"id":"L6-Q15","section":"Đọc Hiểu Học Thuật","sec_key":"reading","prompt":"Đọc đoạn luận: 「在算法推荐无处不在的时代，“信息茧房”效应正悄然固化人们的认知边界。当平台只推送迎合个人偏好的内容时，用户看似获得了极致的阅读舒适感，实则正在丧失接触异质观点与自我修正的能力。」 — Rủi ro cốt lõi của 'kén thông tin' (信息茧房) là gì?","options":["A. Khiến tốc độ tải trang web chậm lại","B. Mang lại cảm giác đọc thoải mái bề ngoài nhưng làm xói mòn khả năng tiếp nhận quan điểm khác biệt và tự điều chỉnh nhận thức","C. Làm giảm thời lượng sử dụng mạng xã hội","D. Giúp người dùng mở rộng tư duy đa chiều"],"answer":1,"explain":"「实则正在丧失接触异质观点与自我修正的能力」: thực chất đang đánh mất năng lực tiếp xúc quan điểm dị biệt và tự hiệu chỉnh."},{"id":"L6-Q16","section":"Đọc Hiểu Học Thuật","sec_key":"reading","prompt":"Đọc đoạn luận: 「语言不仅是信息传递的工具，更是一个民族思维方式与价值体系的活态载体。每消失一种方言，人类便永久失去了一扇观察世界的独特窗口。」 — Tác giả nhìn nhận việc mai một phương ngữ (方言) như thế nào?","options":["A. Là xu thế tích cực giúp giao tiếp đơn giản hơn","B. Là mất mát không thể bù đắp về phương thức tư duy và góc nhìn văn hóa độc đáo của nhân loại","C. Chỉ ảnh hưởng đến các nhà ngôn ngữ học","D. Phương ngữ không liên quan tới hệ giá trị văn hóa"],"answer":1,"explain":"「永久失去了一扇观察世界的独特窗口」: vĩnh viễn đánh mất một khung cửa độc đáo để nhìn ngắm thế giới."},{"id":"L6-Q17","section":"Đọc Hiểu Học Thuật","sec_key":"reading","prompt":"Đọc đoạn văn: 「制度设计的精妙之处，不在于假设所有人都是道德完人，而在于通过合理的激励与约束机制，使个体追求自身利益的行为与公共福祉趋于一致。」 — Nguyên lý cốt lõi của 'thiết kế thể chế' (制度设计) được nêu là gì?","options":["A. Giả định mọi người đều hoàn hảo về đạo đức","B. Dùng cơ chế khuyến khích và ràng buộc hợp lý để lợi ích cá nhân hài hòa với phúc lợi công cộng","C. Cấm đoán hoàn toàn lợi ích cá nhân","D. Loại bỏ mọi quy định ràng buộc"],"answer":1,"explain":"「通过合理的激励与约束机制，使个体追求自身利益的行为与公共福祉趋于一致」."},{"id":"L6-Q18","section":"Đọc Hiểu Học Thuật","sec_key":"reading","prompt":"Đọc đoạn văn: 「面对颠覆性技术浪潮，组织最危险的惯性莫过于“路径依赖”——因为过去某种模式曾带来辉煌，便在环境剧变时依然固步自封，最终被时代淘汰。」 — 'Phụ thuộc lối mòn' (路径依赖) gây hại cho tổ chức như thế nào?","options":["A. Khiến tổ chức thay đổi chiến lược quá nhanh","B. Khiến tổ chức tự mãn với mô hình thành công cũ, bảo thủ trước biến động và bị thời đại đào thải","C. Giúp tiết kiệm chi phí nghiên cứu phát triển","D. Chỉ ảnh hưởng tới các công ty mới thành lập"],"answer":1,"explain":"「固步自封，最终被时代淘汰」: khư khư giữ mô hình thành công cũ khi bối cảnh biến đổi mạnh."},{"id":"L6-Q19","section":"Đọc Hiểu Học Thuật","sec_key":"reading","prompt":"Đọc đoạn văn: 「古典美学推崇“留白”，画作不填满每一寸宣纸，反而赋予观者驰骋想象的空间；同理，高明的叙事也懂得适时克制，让未尽之言在读者心中产生悠长回响。」 — Điểm chung giữa kỹ pháp 'lưu bạch' (留白) trong hội họa và nghệ thuật kể chuyện là gì?","options":["A. Cố tình viết thiếu nội dung để rút ngắn thời gian","B. Biết tiết chế khoảng trống đúng lúc để khơi mở trí tưởng tượng và dư âm sâu lắng nơi người thưởng thức","C. Sử dụng càng nhiều màu sắc và chi tiết càng tốt","D. Giải thích cặn kẽ mọi ẩn ý không bỏ sót điều gì"],"answer":1,"explain":"「赋予观者驰骋想象的空间」「适时克制，让未尽之言在读者心中产生悠长回响」."},{"id":"L6-Q20","section":"Đọc Hiểu Học Thuật","sec_key":"reading","prompt":"Đọc đoạn văn: 「真正的跨学科创新，绝非将不同领域的术语机械拼贴，而是要求研究者在深耕各自专业根基的前提下，寻找到底层方法论的共鸣点。」 — Điều kiện để tạo ra đổi mới liên ngành thực sự là gì?","options":["A. Ghép thuật ngữ của nhiều ngành vào cùng một bài viết","B. Có nền tảng chuyên môn sâu vững rồi tìm điểm cộng hưởng ở phương pháp luận tầng sâu","C. Bỏ qua kiến thức chuyên sâu để học mỗi thứ một ít","D. Chỉ tập trung nghiên cứu trong một lĩnh vực duy nhất"],"answer":1,"explain":"「绝非……机械拼贴，而是……深耕各自专业根基的前提下，寻找到底层方法论的共鸣点」."}]}]};
+    const V158_EXAMS = (V158_EXAMS_PAYLOAD && V158_EXAMS_PAYLOAD.exams) ? V158_EXAMS_PAYLOAD.exams : [];
+    const HIST_KEY = "v158_tocfl_6level_history";
+    let currentLevel = 1;
+    let answers = {};
+    let graded = false;
+    let secondsLeft = 900;
+    let timerHandle = null;
+    let shownTranscripts = {};
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function conv(s) {
+      const txt = String(s == null ? "" : s);
+      if (typeof window.v14Convert === "function") {
+        try { return window.v14Convert(txt); } catch (e) {}
+      }
+      return txt;
+    }
+
+    function getCurrentExam() {
+      return V158_EXAMS.find(function (e) { return e.level === currentLevel; }) || V158_EXAMS[0];
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById("v13TocflTimer");
+      if (!el) return;
+      const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const ss = String(secondsLeft % 60).padStart(2, "0");
+      el.textContent = "⏱️ " + mm + ":" + ss;
+    }
+
+    function startTimer() {
+      if (timerHandle) clearInterval(timerHandle);
+      updateTimerDisplay();
+      timerHandle = setInterval(function () {
+        if (graded) return;
+        const tabEl = document.getElementById("tab-tocfl");
+        if (!tabEl || tabEl.classList.contains("hidden")) return;
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          updateTimerDisplay();
+          if (secondsLeft === 0) {
+            window.v13GradeTocflExam();
+          }
+        }
+      }, 1000);
+    }
+
+    function renderLevelSelector() {
+      const mount = document.getElementById("v158LevelSelector");
+      if (!mount) return;
+      mount.innerHTML = V158_EXAMS.map(function (ex) {
+        const active = ex.level === currentLevel;
+        const style = active
+          ? "background:linear-gradient(180deg,#EF4444 0%,#DC2626 100%);color:#FFF;border:1px solid #991B1B;box-shadow:0 4px 0 #991B1B,0 8px 16px rgba(220,38,38,0.28);transform:translateY(-1px);"
+          : "background:linear-gradient(180deg,#FFFFFF 0%,#F1F5F9 100%);color:#0F172A;border:1px solid #CBD5E1;box-shadow:0 3px 0 #CBD5E1;";
+        return '<button type="button" onclick="v158SelectExamLevel(' + ex.level + ')" style="padding:10px 12px;border-radius:12px;cursor:pointer;text-align:left;font-weight:800;font-size:13px;transition:all .15s;' + style + '">' +
+          '<div style="font-size:13.5px;">' + esc(ex.short_label) + '</div>' +
+          '<div style="font-size:11.5px;font-weight:600;opacity:' + (active ? '0.92' : '0.72') + ';margin-top:2px;">20 câu · ' + ex.duration_min + ' phút · ' + esc(ex.cefr) + '</div>' +
+          '</button>';
+      }).join("");
+    }
+
+    function renderMetaBar() {
+      const ex = getCurrentExam();
+      if (!ex) return;
+      const metaEl = document.getElementById("v158ExamMetaBar");
+      const headEl = document.getElementById("v158ExamHeading");
+      const progEl = document.getElementById("v158ProgressBadge");
+      if (headEl) headEl.textContent = "📝 " + ex.title;
+      const answeredCount = ex.questions.filter(function (q) { return answers[q.id] !== undefined; }).length;
+      if (progEl) progEl.textContent = answeredCount + " / " + ex.questions.length + " câu đã chọn";
+      if (metaEl) {
+        metaEl.innerHTML =
+          '<div style="font-weight:900;font-size:14.5px;color:#B91C1C;margin-bottom:4px;">' + esc(ex.standards) + '</div>' +
+          '<div style="font-size:13px;color:#334155;line-height:1.45;">' + esc(ex.description) + '</div>' +
+          '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12px;font-weight:700;color:#1E3A8A;">' +
+            '<span>📚 Từ vựng: ' + esc(ex.vocab_target) + '</span>' +
+            '<span>🎧 Nghe: 6 câu</span>' +
+            '<span>📐 Ngữ pháp/Từ vựng: 8 câu</span>' +
+            '<span>📖 Đọc hiểu: 6 câu</span>' +
+            '<span>🎯 Đạt chuẩn: ≥ ' + ex.pass_pct + '% (12/20)</span>' +
+          '</div>';
+      }
+    }
+
+    window.v158SpeakQuestion = function (qid, rate) {
+      const ex = getCurrentExam();
+      if (!ex) return;
+      const q = ex.questions.find(function (item) { return item.id === qid; });
+      if (!q || !q.tts) return;
+      const textToRead = conv(q.tts);
+      if (typeof window.v13Speak === "function") {
+        window.v13Speak(textToRead, rate || 1.0);
+      } else if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(textToRead);
+          u.lang = (typeof window.v14GetScript === "function" && window.v14GetScript() === "tc") ? "zh-TW" : "zh-CN";
+          u.rate = rate || 1.0;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    };
+
+    window.v158ToggleTranscript = function (qid) {
+      shownTranscripts[qid] = !shownTranscripts[qid];
+      window.v13RenderTocflQuestions();
+    };
+
+    window.v158SelectExamLevel = function (lvl) {
+      currentLevel = Number(lvl) || 1;
+      answers = {};
+      graded = false;
+      shownTranscripts = {};
+      const ex = getCurrentExam();
+      secondsLeft = (ex ? ex.duration_min : 15) * 60;
+      const resBox = document.getElementById("v13TocflResultBox");
+      if (resBox) resBox.innerHTML = "";
+      renderLevelSelector();
+      renderMetaBar();
+      window.v13RenderTocflQuestions();
+      startTimer();
+    };
+
+    window.v13RenderTocflQuestions = function () {
+      const mount = document.getElementById("v13TocflQuestionsMount");
+      const ex = getCurrentExam();
+      if (!mount || !ex) return;
+      renderMetaBar();
+      let lastSec = "";
+      const htmlParts = [];
+      ex.questions.forEach(function (q, idx) {
+        if (q.sec_key !== lastSec) {
+          lastSec = q.sec_key;
+          const secLabel = q.sec_key === "listening"
+            ? "🎧 PHẦN 1: NGHE HIỂU (6 CÂU)"
+            : (q.sec_key === "grammar" ? "📐 PHẦN 2: TỪ VỰNG & NGỮ PHÁP (8 CÂU)" : "📖 PHẦN 3: ĐỌC HIỂU & ỨNG DỤNG (6 CÂU)");
+          htmlParts.push('<div style="background:#1E3A8A;color:#FFF;padding:8px 14px;border-radius:10px;font-weight:800;font-size:13.5px;margin:14px 0 10px 0;">' + secLabel + '</div>');
+        }
+        const chosen = answers[q.id];
+        let card = '<div class="v13-dict-card" style="margin-bottom:12px;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
+          '<span class="v13-pill v13-pill-purple">Câu ' + (idx + 1) + ' · ' + esc(q.section) + '</span>';
+        if (q.tts) {
+          card += '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button type="button" class="v13-qbtn" style="padding:5px 10px;" onclick="v158SpeakQuestion(\'' + esc(q.id) + '\',1.0)">🔊 Nghe chuẩn (1.0x)</button>' +
+            '<button type="button" class="v13-qbtn" style="padding:5px 10px;" onclick="v158SpeakQuestion(\'' + esc(q.id) + '\',0.75)">🐢 Nghe chậm (0.75x)</button>' +
+            '<button type="button" class="v13-qbtn" style="padding:5px 10px;" onclick="v158ToggleTranscript(\'' + esc(q.id) + '\')">' + (shownTranscripts[q.id] || graded ? '🙈 Ẩn lời thoại' : '📜 Xem lời thoại') + '</button>' +
+          '</div>';
+        }
+        card += '</div>';
+        if (q.tts && (shownTranscripts[q.id] || graded)) {
+          card += '<div class="v13-hanzi" style="background:#EFF6FF;border:1px dashed #93C5FD;border-radius:8px;padding:8px 12px;margin-bottom:8px;font-size:14px;">' +
+            '<strong>Lời thoại:</strong> ' + esc(conv(q.tts)) +
+            '<div style="font-size:12.5px;color:#475569;margin-top:2px;">' + esc(q.transcript || "") + '</div></div>';
+        }
+        card += '<div class="v13-hanzi" style="font-weight:800;font-size:15px;margin-bottom:10px;line-height:1.5;">' + esc(conv(q.prompt)) + '</div>';
+        q.options.forEach(function (opt, oi) {
+          let cls = "v13-tocfl-opt v13-hanzi";
+          if (graded) {
+            if (oi === q.answer) cls += " correct";
+            else if (chosen === oi) cls += " wrong";
+          } else if (chosen === oi) {
+            cls += " selected";
+          }
+          card += '<button type="button" class="' + cls + '" onclick="v13PickTocfl(\'' + esc(q.id) + '\',' + oi + ')">' + esc(conv(opt)) + '</button>';
+        });
+        if (graded && q.explain) {
+          card += '<div class="hl-box hl-tip" style="margin-top:8px;margin-bottom:0;font-size:13px;">💡 <strong>Giải thích:</strong> ' + esc(conv(q.explain)) + '</div>';
+        }
+        card += '</div>';
+        htmlParts.push(card);
+      });
+      mount.innerHTML = htmlParts.join("");
+    };
+
+    window.v13PickTocfl = function (qid, optIdx) {
+      if (graded) return;
+      answers[qid] = optIdx;
+      window.v13RenderTocflQuestions();
+    };
+
+    window.v13GradeTocflExam = function () {
+      const ex = getCurrentExam();
+      if (!ex) return;
+      graded = true;
+      let correct = 0;
+      const bySec = { listening: [0, 0], grammar: [0, 0], reading: [0, 0] };
+      ex.questions.forEach(function (q) {
+        bySec[q.sec_key][1]++;
+        if (answers[q.id] === q.answer) {
+          correct++;
+          bySec[q.sec_key][0]++;
+        }
+      });
+      const total = ex.questions.length;
+      const pct = Math.round((correct / total) * 100);
+      const passed = pct >= ex.pass_pct;
+      const hskScore = Math.round((pct / 100) * ex.hsk_max);
+      const tocflBase = [180, 280, 380, 460, 540, 620][ex.level - 1] || 200;
+      const tocflEst = Math.min(700, Math.round(tocflBase + (pct / 100) * 80));
+
+      window.v13RenderTocflQuestions();
+      const resBox = document.getElementById("v13TocflResultBox");
+      if (resBox) {
+        resBox.innerHTML =
+          '<div class="hl-box ' + (passed ? 'hl-dialogue' : 'hl-tip') + '" style="text-align:center;padding:16px;">' +
+            '<div style="font-size:21px;font-weight:900;margin-bottom:6px;">' +
+              (passed ? '🎉 CHÚC MỪNG! ĐẠT CHUẨN ' : '💪 CHƯA ĐẠT CHUẨN — CỐ GẮNG THÊM NHÉ! ') +
+              esc(ex.short_label) +
+            '</div>' +
+            '<div style="font-size:17px;font-weight:800;color:#B91C1C;margin-bottom:8px;">Điểm: ' + correct + '/' + total + ' câu (' + pct + '%) · Quy đổi HSK: ' + hskScore + '/' + ex.hsk_max + ' · Ước tính TOCFL: ~' + tocflEst + '/700 (' + esc(ex.cefr) + ')</div>' +
+            '<div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:700;margin-bottom:8px;">' +
+              '<span>🎧 Nghe Hiểu: ' + bySec.listening[0] + '/' + bySec.listening[1] + '</span>' +
+              '<span>📐 Từ Vựng &amp; Ngữ Pháp: ' + bySec.grammar[0] + '/' + bySec.grammar[1] + '</span>' +
+              '<span>📖 Đọc Hiểu: ' + bySec.reading[0] + '/' + bySec.reading[1] + '</span>' +
+            '</div>' +
+            '<div style="font-size:13px;color:#334155;">Xem phần giải thích chi tiết màu vàng ngay dưới từng câu hỏi để nắm vững kiến thức!</div>' +
+          '</div>';
+      }
+      try {
+        const hist = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+        hist.unshift({
+          date: new Date().toLocaleString("vi-VN"),
+          level: ex.short_label,
+          score: correct + "/" + total,
+          pct: pct,
+          passed: passed
+        });
+        localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 15)));
+      } catch (e) {}
+      window.v13RenderTocflHistory();
+    };
+
+    window.v13ResetTocflExam = function () {
+      window.v158SelectExamLevel(currentLevel);
+    };
+
+    window.v13RenderTocflHistory = function () {
+      const mount = document.getElementById("v13TocflHistoryMount");
+      if (!mount) return;
+      try {
+        const hist = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+        if (!hist.length) return;
+        mount.innerHTML = hist.map(function (h) {
+          const badge = h.passed ? '<span style="color:#15803D;font-weight:800;">✅ Đạt</span>' : '<span style="color:#B91C1C;font-weight:800;">📝 Ôn thêm</span>';
+          return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--v13-border);flex-wrap:wrap;">' +
+            '<span>🕒 ' + esc(h.date) + ' · <strong>' + esc(h.level) + '</strong></span>' +
+            '<span><strong>' + esc(h.score) + ' (' + h.pct + '%)</strong> · ' + badge + '</span></div>';
+        }).join("");
+      } catch (e) {}
+    };
+
+    window.v13InitTocflTab = function () {
+      renderLevelSelector();
+      renderMetaBar();
+      window.v13RenderTocflQuestions();
+      const slider = document.getElementById("v13TocflScoreSlider");
+      if (slider && typeof window.v13UpdateTocflConverter === "function") {
+        window.v13UpdateTocflConverter(slider.value);
+      }
+      window.v13RenderTocflHistory();
+      if (!timerHandle && !graded) startTimer();
+    };
+
+    // Re-render live when user toggles Giản <-> Phồn
+    if (typeof window.v14SetScript === "function") {
+      const _origSetScript = window.v14SetScript;
+      window.v14SetScript = function () {
+        const r = _origSetScript.apply(this, arguments);
+        try {
+          const tabEl = document.getElementById("tab-tocfl");
+          if (tabEl && !tabEl.classList.contains("hidden")) {
+            window.v13RenderTocflQuestions();
+          }
+        } catch (e) {}
+        return r;
+      };
+    }
+  })();
+  </script>
+
+
+  <!-- v15.9: ZERO-LAG GITHUB CDN CACHE-FIRST LOADER (ĐỀ THI + TRẠNG THÁI PDF) -->
+  <script id="v159ZeroLagCdnLoader">
+  (function () {
+    "use strict";
+    const CAP_CACHE_KEY = "v159_cdn_system_cap_v1";
+
+    function applyCdnCapabilities(capObj) {
+      if (!capObj || typeof capObj !== "object") return;
+      // 1. Hiện nút 3D tải trọn bộ 6 đề thi PDF trên Drive (CHỈ HIỆN khi có PDF trên Drive)
+      const pdfUrl = capObj.exam_pdf_folder_url || "";
+      const pdfCount = Number(capObj.exam_pdf_count || 0);
+      const headerEl = document.querySelector("#tab-tocfl .v13-studio-header");
+      if (headerEl && pdfUrl && pdfCount > 0) {
+        let btnWrap = document.getElementById("v159ExamPdfDownloadWrap");
+        if (!btnWrap) {
+          btnWrap = document.createElement("div");
+          btnWrap.id = "v159ExamPdfDownloadWrap";
+          btnWrap.style.marginTop = "12px";
+          headerEl.appendChild(btnWrap);
+        }
+        btnWrap.innerHTML =
+          '<a href="' + pdfUrl.replace(/"/g, "&quot;") + '" target="_blank" rel="noopener" ' +
+          'style="display:inline-block;padding:10px 18px;border-radius:12px;background:linear-gradient(180deg,#FEF08A 0%,#FACC15 100%);color:#713F12;font-weight:900;font-size:13.5px;text-decoration:none;border:1px solid #CA8A04;box-shadow:0 4px 0 #A16207,0 8px 16px rgba(0,0,0,0.18);">' +
+          '📥 Tải Trọn Bộ ' + pdfCount + ' File PDF Đề Thi Thử Quốc Tế (Bản In)</a>';
+      }
+    }
+
+    // Bước 1: Đọc tức thì từ LocalStorage (0ms)
+    try {
+      const cached = localStorage.getItem(CAP_CACHE_KEY);
+      if (cached) applyCdnCapabilities(JSON.parse(cached));
+    } catch (e) {}
+
+    // Bước 2: Cập nhật ngầm từ GitHub Pages CDN (Stale-While-Revalidate — không chờ Apps Script!)
+    try {
+      fetch("data/system_capabilities.json?t=" + Math.floor(Date.now() / 300000), { cache: "no-cache" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          try { localStorage.setItem(CAP_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+          applyCdnCapabilities(data);
+        })
+        .catch(function () {});
+    } catch (e) {}
   })();
   </script>
 
