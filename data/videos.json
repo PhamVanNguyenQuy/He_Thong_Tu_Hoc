@@ -1,7 +1,12 @@
 {
-  "updated_at": "2026-12-15T07:00:19.195Z",
-  "source": "AppsScript_v15.9",
-  "count": 0,
-  "videos": {},
-  "guides": {}
+  "version": "v15.9",
+  "updatedAt": "2026-12-15 16:22:27 GMT+7",
+  "syncMode": "YouTube RSS",
+  "channelId": "UC2KkGFbWqzjPquFn99vjRng",
+  "channelName": "Vietnam Untold",
+  "channelUrl": "https://www.youtube.com/channel/UC2KkGFbWqzjPquFn99vjRng?sub_confirmation=1",
+  "totalVideos": 0,
+  "totalGuides": 0,
+  "guides": {},
+  "videos": {}
 }
